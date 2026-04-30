@@ -45,20 +45,15 @@ export default function AiPage() {
         </div>
         <ul className="space-y-3 p-6 text-sm leading-relaxed text-muted sm:p-8">
           <li className="flex gap-3">
-            <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/50 mt-2" />
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/50" />
             <span>
-              Open any{" "}
-              <Link href="/deals" className="prose-link">deal</Link>{" "}
-              and add a note — then run summary, extract actions, or draft a
-              follow-up. Results stay on the deal timeline.
+              Open any <Link href="/deals" className="prose-link">deal</Link> and add a note — then run
+              summary, extract actions, or draft a follow-up. Results stay on the deal timeline.
             </span>
           </li>
           <li className="flex gap-3">
-            <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-muted/40 mt-2" />
-            <span>
-              AI never auto-sends email or mutates core deal fields without your
-              action.
-            </span>
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted/40" />
+            <span>AI never auto-sends email or mutates core deal fields without your action.</span>
           </li>
         </ul>
       </div>
