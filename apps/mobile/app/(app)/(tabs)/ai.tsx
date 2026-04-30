@@ -51,10 +51,7 @@ export default function AiScreen() {
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.pad}>
       <Text style={styles.h1}>AI workspace</Text>
-      <Text style={styles.sub}>
-        Summaries, action extraction, follow-up drafts, and audio transcription
-        run on the web server. Open a deal to use AI tools.
-      </Text>
+      <Text style={styles.sub}>Summaries, action extraction, follow-up drafts, and audio transcription run on the web server. Open a deal to use AI tools.</Text>
 
       <View style={styles.jumpRow}>
         <Link href="/(app)/(tabs)/deals" style={styles.chip}>Deals</Link>
@@ -88,11 +85,7 @@ export default function AiScreen() {
           <Ionicons name="sparkles-outline" size={14} color={colors.accent} />
           <Text style={styles.cardTitle}>Where to use AI</Text>
         </View>
-        <Text style={styles.bullet}>
-          Open any deal, add a note, then run summary, extract actions, or draft
-          a follow-up. You can also transcribe an audio file into the note.
-          Results stay on the deal timeline.
-        </Text>
+        <Text style={styles.bullet}>Open any deal, add a note, then run summary, extract actions, or draft a follow-up. Results stay on the deal timeline.</Text>
         <Text style={styles.bullet}>
           AI never auto-sends email or changes deal fields without your action.
         </Text>
