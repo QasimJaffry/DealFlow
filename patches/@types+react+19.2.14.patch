@@ -1,0 +1,49 @@
+diff --git a/node_modules/@types/react/index.d.ts b/node_modules/@types/react/index.d.ts
+index 750b493..6867265 100644
+--- a/node_modules/@types/react/index.d.ts
++++ b/node_modules/@types/react/index.d.ts
+@@ -136,7 +136,9 @@ declare namespace React {
+             props: P,
+         ) => ReactNode | Promise<ReactNode>)
+         // constructor signature must match React.Component
+-        | (new(props: P, context: any) => Component<any, any>);
++        | (new(props: P, context: any) => Component<any, any>)
++        // React Native host components (View, Text, etc.) construct ReactNativeElement, not Component
++        | (new(props: P, context: any) => any);
+ 
+     /**
+      * Created by {@link createRef}, or {@link useRef} when passed `null`.
+@@ -4144,7 +4146,8 @@ declare namespace React {
+         // TODO: Check impact of making React.ElementType<P = any> = React.JSXElementConstructor<P>
+         type ElementType = string | React.JSXElementConstructor<any>;
+         interface Element extends React.ReactElement<any, any> {}
+-        interface ElementClass extends React.Component<any> {
++        // Host components (e.g. React Native) are not assignable to React.Component; keep minimal contract.
++        interface ElementClass {
+             render(): React.ReactNode;
+         }
+         interface ElementAttributesProperty {
+diff --git a/node_modules/@types/react/ts5.0/index.d.ts b/node_modules/@types/react/ts5.0/index.d.ts
+index 169dc36..a8e0758 100644
+--- a/node_modules/@types/react/ts5.0/index.d.ts
++++ b/node_modules/@types/react/ts5.0/index.d.ts
+@@ -136,7 +136,9 @@ declare namespace React {
+             props: P,
+         ) => ReactElement<any, any> | null)
+         // constructor signature must match React.Component
+-        | (new(props: P, context: any) => Component<any, any>);
++        | (new(props: P, context: any) => Component<any, any>)
++        // React Native host components construct ReactNativeElement, not Component
++        | (new(props: P, context: any) => any);
+ 
+     /**
+      * Created by {@link createRef}, or {@link useRef} when passed `null`.
+@@ -4131,7 +4133,7 @@ declare namespace React {
+     // Keep in sync with JSX namespace in ./jsx-runtime.d.ts and ./jsx-dev-runtime.d.ts
+     namespace JSX {
+         interface Element extends React.ReactElement<any, any> {}
+-        interface ElementClass extends React.Component<any> {
++        interface ElementClass {
+             render(): React.ReactNode;
+         }
+         interface ElementAttributesProperty {
