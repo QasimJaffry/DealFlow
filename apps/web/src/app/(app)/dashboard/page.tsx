@@ -21,7 +21,7 @@ export default async function DashboardPage() {
     const aiDrafts = demoAiDraftsThisWeek();
     const recent = demoRecentActivity;
     return (
-      <div className="space-y-12">
+      <div className="page-stack">
         <PageHeader
           title="Dashboard"
           description="Pipeline health and what changed recently across your workspace."
@@ -39,34 +39,36 @@ export default async function DashboardPage() {
           <StatCard label="AI drafts (week)" value={aiDrafts} icon={Sparkles} accent />
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Jump to
-          </span>
-          <Link href="/deals" className="link-chip">Deals →</Link>
-          <Link href="/clients" className="link-chip">Clients →</Link>
-          <Link href="/tasks" className="link-chip">Tasks →</Link>
-          <Link href="/ai" className="link-chip">AI →</Link>
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
+          <section className="section-stack">
+            <div className="panel-header">
+              <h2 className="text-sm font-semibold text-foreground">Recent activity</h2>
+              <span className="text-xs text-muted">{recent.length} items</span>
+            </div>
+            <ul className="surface-panel divide-y divide-border">
+              {recent.map((r) => (
+                <li
+                  key={`${r.title}-${r.created_at}`}
+                  className="list-row-interactive flex items-center justify-between gap-4 px-4 py-3.5 text-sm sm:px-6"
+                >
+                  <span className="text-foreground">{r.title || r.type}</span>
+                  <span className="shrink-0 text-xs text-muted">
+                    {new Date(r.created_at).toLocaleString()}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <aside className="surface-panel p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Jump to</p>
+            <div className="mt-3 flex flex-col gap-2 text-sm">
+              <Link href="/deals" className="link-chip w-fit">Deals →</Link>
+              <Link href="/clients" className="link-chip w-fit">Clients →</Link>
+              <Link href="/tasks" className="link-chip w-fit">Tasks →</Link>
+              <Link href="/ai" className="link-chip w-fit">AI →</Link>
+            </div>
+          </aside>
         </div>
-
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">
-            Recent activity
-          </h2>
-          <ul className="surface-panel divide-y divide-border">
-            {recent.map((r) => (
-              <li
-                key={`${r.title}-${r.created_at}`}
-                className="list-row-interactive flex items-center justify-between gap-4 px-4 py-3.5 text-sm sm:px-6"
-              >
-                <span className="text-foreground">{r.title || r.type}</span>
-                <span className="shrink-0 text-xs text-muted">
-                  {new Date(r.created_at).toLocaleString()}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     );
   }
@@ -142,7 +144,7 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="space-y-12">
+    <div className="page-stack">
       <PageHeader
         title="Dashboard"
         description={`Hello${profile?.full_name ? `, ${profile.full_name}` : ""}. Here is your pipeline health.`}
@@ -171,44 +173,46 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      {wsId && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Jump to
-          </span>
-          <Link href="/deals" className="link-chip">Deals →</Link>
-          <Link href="/clients" className="link-chip">Clients →</Link>
-          <Link href="/tasks" className="link-chip">Tasks →</Link>
-          <Link href="/ai" className="link-chip">AI →</Link>
-        </div>
-      )}
-
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
-          Recent activity
-        </h2>
-        <ul className="surface-panel divide-y divide-border">
-          {!wsId && (
-            <li className="px-4 py-4 text-sm text-muted">No workspace yet.</li>
-          )}
-          {wsId && recent.length === 0 && (
-            <li className="px-4 py-4 text-sm text-muted">
-              No activity yet. Add a note on a deal to populate your timeline.
-            </li>
-          )}
-          {recent.map((r) => (
-            <li
-              key={`${r.title}-${r.created_at}`}
-              className="list-row-interactive flex items-center justify-between gap-4 px-4 py-3.5 text-sm sm:px-6"
-            >
-              <span className="text-foreground">{r.title || r.type}</span>
-              <span className="shrink-0 text-xs text-muted">
-                {new Date(r.created_at).toLocaleString()}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
+        <section className="section-stack">
+          <div className="panel-header">
+            <h2 className="text-sm font-semibold text-foreground">Recent activity</h2>
+            <span className="text-xs text-muted">{wsId ? `${recent.length} items` : "Workspace required"}</span>
+          </div>
+          <ul className="surface-panel divide-y divide-border">
+            {!wsId && (
+              <li className="px-4 py-4 text-sm text-muted">No workspace yet.</li>
+            )}
+            {wsId && recent.length === 0 && (
+              <li className="px-4 py-4 text-sm text-muted">
+                No activity yet. Add a note on a deal to populate your timeline.
+              </li>
+            )}
+            {recent.map((r) => (
+              <li
+                key={`${r.title}-${r.created_at}`}
+                className="list-row-interactive flex items-center justify-between gap-4 px-4 py-3.5 text-sm sm:px-6"
+              >
+                <span className="text-foreground">{r.title || r.type}</span>
+                <span className="shrink-0 text-xs text-muted">
+                  {new Date(r.created_at).toLocaleString()}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {wsId && (
+          <aside className="surface-panel p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Jump to</p>
+            <div className="mt-3 flex flex-col gap-2 text-sm">
+              <Link href="/deals" className="link-chip w-fit">Deals →</Link>
+              <Link href="/clients" className="link-chip w-fit">Clients →</Link>
+              <Link href="/tasks" className="link-chip w-fit">Tasks →</Link>
+              <Link href="/ai" className="link-chip w-fit">AI →</Link>
+            </div>
+          </aside>
+        )}
+      </div>
     </div>
   );
 }

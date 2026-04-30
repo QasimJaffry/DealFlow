@@ -52,12 +52,14 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.pad}>
-      <Text style={styles.h1}>Settings</Text>
-      <Text style={styles.sub}>
-        Same Supabase account as the web app. AI features (including audio
-        transcription) need EXPO_PUBLIC_WEB_API_URL pointing at your Next.js
-        deployment.
-      </Text>
+      <View style={styles.hero}>
+        <Text style={styles.h1}>Settings</Text>
+        <Text style={styles.sub}>
+          Same Supabase account as the web app. AI features (including audio
+          transcription) need EXPO_PUBLIC_WEB_API_URL pointing at your Next.js
+          deployment.
+        </Text>
+      </View>
 
       {demoMode && (
         <View style={styles.banner}>
@@ -67,12 +69,10 @@ export default function SettingsScreen() {
         </View>
       )}
 
-      {workspaceHint && (
-        <Text style={styles.ws}>{workspaceHint}</Text>
-      )}
+      {workspaceHint && <Text style={styles.ws}>{workspaceHint}</Text>}
 
       {!demoMode && (
-        <>
+        <View style={styles.actionsCard}>
           <Link href="/(auth)/onboarding" asChild>
             <Pressable style={styles.linkBtn}>
               <Text style={styles.linkBtnTxt}>Workspace onboarding</Text>
@@ -81,7 +81,7 @@ export default function SettingsScreen() {
           <Pressable style={styles.outline} onPress={() => void onSignOut()}>
             <Text style={styles.outlineTxt}>Sign out</Text>
           </Pressable>
-        </>
+        </View>
       )}
     </ScrollView>
   );
@@ -90,6 +90,7 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.background },
   pad: { padding: 24, paddingBottom: 40 },
+  hero: { marginBottom: 2 },
   h1: { fontSize: 24, fontWeight: "600", color: colors.ink },
   sub: { marginTop: 8, color: colors.muted, lineHeight: 22, fontSize: 14 },
   banner: {
@@ -102,7 +103,15 @@ const styles = StyleSheet.create({
   },
   bannerTxt: { color: colors.ink, fontSize: 14 },
   ws: { marginTop: 12, color: colors.muted, fontSize: 14 },
-  linkBtn: { marginTop: 20 },
+  actionsCard: {
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    padding: 14,
+  },
+  linkBtn: { marginTop: 2 },
   linkBtnTxt: { color: colors.supportBlue, fontWeight: "600", fontSize: 16 },
   outline: {
     marginTop: 20,

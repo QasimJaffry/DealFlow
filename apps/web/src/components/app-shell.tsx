@@ -155,7 +155,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-[min(100%,80rem)] px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
+          <div className="mx-auto w-full max-w-[min(100%,84rem)] px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
             <div className="pb-[max(1.5rem,env(safe-area-inset-bottom))]">
               {children}
             </div>

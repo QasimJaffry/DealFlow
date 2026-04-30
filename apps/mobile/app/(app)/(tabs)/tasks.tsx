@@ -158,8 +158,10 @@ export default function TasksScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.pad}>
-      <Text style={styles.h1}>Tasks</Text>
-      <Text style={styles.sub}>Work items across deals — same data as web.</Text>
+      <View style={styles.hero}>
+        <Text style={styles.h1}>Tasks</Text>
+        <Text style={styles.sub}>Work items across deals — same data as web.</Text>
+      </View>
       {loading && <ActivityIndicator color={colors.accent} style={{ marginTop: 16 }} />}
 
       {!offline && (
@@ -184,6 +186,11 @@ export default function TasksScreen() {
           </Pressable>
         </View>
       )}
+
+      <View style={styles.listHeader}>
+        <Text style={styles.listTitle}>All tasks</Text>
+        <Text style={styles.listMeta}>{tasks.length}</Text>
+      </View>
 
       {tasks.length === 0 && !loading && (
         <Text style={styles.empty}>No tasks yet.</Text>
@@ -231,6 +238,7 @@ export default function TasksScreen() {
 const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.background },
   pad: { padding: 20, paddingBottom: 40 },
+  hero: { marginBottom: 2 },
   h1: { fontSize: 26, fontWeight: "700", color: colors.ink, letterSpacing: -0.5 },
   sub: { marginTop: 6, color: colors.muted, marginBottom: 16, fontSize: 15 },
   form: {
@@ -257,6 +265,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   btnTxt: { color: "#fff", fontWeight: "700", fontSize: 15 },
+  listHeader: {
+    marginTop: 2,
+    marginBottom: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  listTitle: { fontSize: 16, fontWeight: "700", color: colors.ink, letterSpacing: -0.2 },
+  listMeta: { fontSize: 12, color: colors.muted, fontWeight: "600" },
   empty: { color: colors.muted, textAlign: "center", padding: 16 },
   card: {
     backgroundColor: colors.surface,

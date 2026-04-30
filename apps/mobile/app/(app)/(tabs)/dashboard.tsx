@@ -143,10 +143,12 @@ export default function DashboardScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.pad}>
-      <Text style={styles.h1}>Dashboard</Text>
-      <Text style={styles.sub}>
-        Hello{stats.greeting}. Pipeline health and recent activity.
-      </Text>
+      <View style={styles.hero}>
+        <Text style={styles.h1}>Dashboard</Text>
+        <Text style={styles.sub}>
+          Hello{stats.greeting}. Pipeline health and recent activity.
+        </Text>
+      </View>
 
       <View style={styles.grid}>
         <StatCard
@@ -173,15 +175,20 @@ export default function DashboardScreen() {
         />
       </View>
 
-      <Text style={styles.jumpLabel}>Jump to</Text>
-      <View style={styles.jumpRow}>
-        <Link href="/(app)/(tabs)/deals" style={styles.chip}>Deals</Link>
-        <Link href="/(app)/(tabs)/clients" style={styles.chip}>Clients</Link>
-        <Link href="/(app)/(tabs)/tasks" style={styles.chip}>Tasks</Link>
-        <Link href="/(app)/(tabs)/ai" style={styles.chip}>AI</Link>
+      <View style={styles.jumpWrap}>
+        <Text style={styles.jumpLabel}>Jump to</Text>
+        <View style={styles.jumpRow}>
+          <Link href="/(app)/(tabs)/deals" style={styles.chip}>Deals</Link>
+          <Link href="/(app)/(tabs)/clients" style={styles.chip}>Clients</Link>
+          <Link href="/(app)/(tabs)/tasks" style={styles.chip}>Tasks</Link>
+          <Link href="/(app)/(tabs)/ai" style={styles.chip}>AI</Link>
+        </View>
       </View>
 
-      <Text style={styles.sectionTitle}>Recent activity</Text>
+      <View style={styles.activityHeader}>
+        <Text style={styles.sectionTitle}>Recent activity</Text>
+        <Text style={styles.sectionMeta}>{stats.recent.length}</Text>
+      </View>
       <View style={styles.card}>
         {stats.recent.length === 0 && (
           <Text style={styles.empty}>No activity yet.</Text>
@@ -243,6 +250,7 @@ const styles = StyleSheet.create({
   scroll: { backgroundColor: colors.background, flex: 1 },
   pad: { padding: 20, paddingBottom: 40 },
   center: { flex: 1, justifyContent: "center", alignItems: "center" },
+  hero: { marginBottom: 2 },
   h1: { fontSize: 26, fontWeight: "700", color: colors.ink, letterSpacing: -0.5 },
   sub: { marginTop: 6, color: colors.muted, fontSize: 15, lineHeight: 22 },
   grid: {
@@ -282,15 +290,22 @@ const styles = StyleSheet.create({
     color: colors.ink,
     letterSpacing: -0.5,
   },
-  jumpLabel: {
+  jumpWrap: {
     marginTop: 24,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    padding: 12,
+  },
+  jumpLabel: {
     fontSize: 11,
     fontWeight: "700",
     textTransform: "uppercase",
     letterSpacing: 0.5,
     color: colors.muted,
   },
-  jumpRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 },
+  jumpRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -303,14 +318,20 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
   },
-  sectionTitle: {
-    marginTop: 28,
+  activityHeader: {
+    marginTop: 24,
     marginBottom: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  sectionTitle: {
     fontSize: 17,
     fontWeight: "700",
     letterSpacing: -0.3,
     color: colors.ink,
   },
+  sectionMeta: { fontSize: 12, color: colors.muted, fontWeight: "600" },
   card: {
     backgroundColor: colors.surface,
     borderWidth: 1,

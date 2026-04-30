@@ -61,6 +61,27 @@ body {
 }
 
 @layer components {
+  .page-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .section-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    padding: 0.875rem 1.25rem;
+  }
+
   .surface-panel {
     position: relative;
     overflow: hidden;
@@ -95,12 +116,12 @@ body {
 
   .list-row-interactive {
     border-left: 2px solid transparent;
-    transition: background-color 0.15s ease, border-left-color 0.15s ease;
+    transition: background-color 0.15s ease, border-left-color 0.15s ease, color 0.15s ease;
   }
 
   .list-row-interactive:hover {
     border-left-color: var(--accent);
-    background: var(--accent-soft);
+    background: color-mix(in srgb, var(--accent-soft) 62%, var(--surface));
   }
 
   a.list-row-interactive:focus-visible {
