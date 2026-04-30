@@ -1,0 +1,24 @@
+{
+  "name": "dealflow-ai",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w web",
+    "build:web": "npm run build -w web",
+    "dev:mobile": "npm run start -w mobile",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck -w @dealflow/shared && npm run typecheck -w web && npm run typecheck -w mobile",
+    "postinstall": "patch-package"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "expo-router": "55.0.12",
+    "patch-package": "^8.0.0"
+  }
+}

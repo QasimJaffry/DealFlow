@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/*
+  Dealflow AI — flat UI: neutral surfaces, solid accent, no gradients.
+*/
+:root {
+  --background: #f4f4f5;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --muted: #71717a;
+  --accent: #0f766e;
+  --accent-soft: #e0f2f1;
+  --accent-light: #2dd4bf;
+  --border: #e4e4e7;
+  --support: #2563eb;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 10px 24px -4px rgb(0 0 0 / 0.1), 0 4px 8px -4px rgb(0 0 0 / 0.06);
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.875rem;
+  --sidebar-bg: #111113;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-light: var(--accent-light);
+  --color-border: var(--border);
+  --color-support: var(--support);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --font-sans: var(--font-sans-body);
+  --font-display: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-body), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+@layer components {
+  .surface-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .surface-modal {
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow: var(--shadow-md);
+  }
+
+  /** Metric tiles — solid accent rule */
+  .surface-panel.surface-stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 1;
+    height: 3px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--accent);
+  }
+
+  .list-row-interactive {
+    border-left: 2px solid transparent;
+    transition: background-color 0.15s ease, border-left-color 0.15s ease;
+  }
+
+  .list-row-interactive:hover {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  a.list-row-interactive:focus-visible {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+    outline: none;
+  }
+
+  .link-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--support);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .link-chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .link-chip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .prose-link {
+    font-weight: 600;
+    color: var(--support);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-color: rgb(37 99 235 / 0.35);
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+
+  .prose-link:hover {
+    color: var(--accent);
+    text-decoration-color: rgb(15 118 110 / 0.55);
+  }
+
+  /** Text fields — shared across forms (matches @dealflow/ui tokens) */
+  .input-field {
+    margin-top: 0.5rem;
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: var(--foreground);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgb(15 118 110 / 0.2);
+  }
+
+  .input-field--textarea {
+    min-height: 140px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-row-interactive {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
