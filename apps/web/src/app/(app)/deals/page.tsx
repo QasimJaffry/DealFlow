@@ -54,7 +54,7 @@ export default async function DealsPage() {
     const byStage = (stage: DealStage) =>
       deals.filter((d) => d.stage === stage);
     return (
-      <div className="space-y-12">
+      <div className="page-stack">
         <PageHeader
           title="Deals"
           description="Kanban by stage — open a card for detail, notes, and AI tools."
@@ -111,10 +111,11 @@ export default async function DealsPage() {
             })}
           </div>
         </div>
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">
-            List view
-          </h2>
+        <section className="section-stack">
+          <div className="panel-header">
+            <h2 className="text-sm font-semibold text-foreground">List view</h2>
+            <span className="text-xs text-muted">{deals.length} items</span>
+          </div>
           <ul className="surface-panel divide-y divide-border">
             {deals.map((d) => {
               const clientLabel = demoClientName(d.client_id);
@@ -187,7 +188,7 @@ export default async function DealsPage() {
     (deals ?? []).filter((d: DealRow) => d.stage === stage);
 
   return (
-    <div className="space-y-12">
+    <div className="page-stack">
       <PageHeader
         title="Deals"
         description="Kanban by stage — click a card for detail and AI tools."
@@ -281,10 +282,11 @@ export default async function DealsPage() {
         </div>
       </div>
 
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
-          List view
-        </h2>
+      <section className="section-stack">
+        <div className="panel-header">
+          <h2 className="text-sm font-semibold text-foreground">List view</h2>
+          <span className="text-xs text-muted">{(deals ?? []).length} items</span>
+        </div>
         <ul className="surface-panel divide-y divide-border">
           {(deals ?? []).length === 0 && ws && (
             <li className="px-4 py-8 text-center text-sm text-muted">No deals yet.</li>

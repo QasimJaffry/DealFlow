@@ -29,7 +29,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6">
+    <div className="mx-auto w-full max-w-2xl page-stack">
       <PageHeader
         title="Settings"
         description="Profile and workspace preferences — more soon."
@@ -37,7 +37,7 @@ export default function SettingsPage() {
 
       {offlineDemo && (
         <section className="surface-panel overflow-hidden">
-          <div className="border-b border-border px-6 py-4 sm:px-8">
+          <div className="panel-header sm:px-8">
             <h2 className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
               <Building2 size={14} strokeWidth={2} className="text-muted" />
               Workspace
@@ -65,7 +65,7 @@ export default function SettingsPage() {
       )}
 
       <section className="surface-panel overflow-hidden">
-        <div className="border-b border-border px-6 py-4 sm:px-8">
+        <div className="panel-header sm:px-8">
           <h2 className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
             <LogOut size={14} strokeWidth={2} className="text-muted" />
             Session

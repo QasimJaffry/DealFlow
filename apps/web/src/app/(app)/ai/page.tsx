@@ -13,19 +13,19 @@ export default function AiPage() {
   const fixture = isOfflineDemo();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-10">
+    <div className="mx-auto max-w-3xl page-stack">
       <PageHeader
         title="AI workspace"
         description="Summaries, action extraction, and follow-up drafts run on the server. Results are tied to your deal notes and appear on the timeline."
       />
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-          Shortcuts
-        </span>
-        <Link href="/deals" className="link-chip">Deals →</Link>
-        <Link href="/tasks" className="link-chip">Tasks →</Link>
-        <Link href="/clients" className="link-chip">Clients →</Link>
+      <div className="surface-panel p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Shortcuts</p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <Link href="/deals" className="link-chip">Deals →</Link>
+          <Link href="/tasks" className="link-chip">Tasks →</Link>
+          <Link href="/clients" className="link-chip">Clients →</Link>
+        </div>
       </div>
 
       {fixture && (
@@ -37,7 +37,7 @@ export default function AiPage() {
       )}
 
       <div className="surface-panel overflow-hidden">
-        <div className="border-b border-border px-6 py-4 sm:px-8">
+        <div className="panel-header sm:px-8">
           <div className="flex items-center gap-2">
             <Sparkles size={14} strokeWidth={2} className="text-accent" />
             <p className="text-sm font-semibold text-foreground">Where to use AI</p>

@@ -50,13 +50,18 @@ export default function AiScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.pad}>
-      <Text style={styles.h1}>AI workspace</Text>
-      <Text style={styles.sub}>Summaries, action extraction, follow-up drafts, and audio transcription run on the web server. Open a deal to use AI tools.</Text>
+      <View style={styles.hero}>
+        <Text style={styles.h1}>AI workspace</Text>
+        <Text style={styles.sub}>Summaries, action extraction, follow-up drafts, and audio transcription run on the web server. Open a deal to use AI tools.</Text>
+      </View>
 
-      <View style={styles.jumpRow}>
-        <Link href="/(app)/(tabs)/deals" style={styles.chip}>Deals</Link>
-        <Link href="/(app)/(tabs)/tasks" style={styles.chip}>Tasks</Link>
-        <Link href="/(app)/(tabs)/clients" style={styles.chip}>Clients</Link>
+      <View style={styles.jumpWrap}>
+        <Text style={styles.jumpLabel}>Shortcuts</Text>
+        <View style={styles.jumpRow}>
+          <Link href="/(app)/(tabs)/deals" style={styles.chip}>Deals</Link>
+          <Link href="/(app)/(tabs)/tasks" style={styles.chip}>Tasks</Link>
+          <Link href="/(app)/(tabs)/clients" style={styles.chip}>Clients</Link>
+        </View>
       </View>
 
       {fixture && (
@@ -97,6 +102,7 @@ export default function AiScreen() {
 const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.background },
   pad: { padding: 20, paddingBottom: 40 },
+  hero: { marginBottom: 2 },
   h1: { fontSize: 26, fontWeight: "700", color: colors.ink, letterSpacing: -0.5 },
   sub: {
     marginTop: 8,
@@ -105,7 +111,22 @@ const styles = StyleSheet.create({
     fontSize: 15,
     marginBottom: 4,
   },
-  jumpRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
+  jumpWrap: {
+    marginTop: 16,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    padding: 12,
+  },
+  jumpLabel: {
+    fontSize: 11,
+    fontWeight: "700",
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+    color: colors.muted,
+  },
+  jumpRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 8,

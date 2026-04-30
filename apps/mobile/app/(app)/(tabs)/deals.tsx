@@ -123,8 +123,10 @@ export default function DealsScreen() {
   return (
     <ScrollView horizontal={false} style={styles.scroll}>
       <View style={styles.pad}>
-        <Text style={styles.h1}>Deals</Text>
-        <Text style={styles.sub}>Kanban by stage — tap a card for detail.</Text>
+        <View style={styles.hero}>
+          <Text style={styles.h1}>Deals</Text>
+          <Text style={styles.sub}>Kanban by stage — tap a card for detail.</Text>
+        </View>
 
         {!offline && (
           <View style={styles.form}>
@@ -173,6 +175,11 @@ export default function DealsScreen() {
           </View>
         )}
 
+        <View style={styles.sectionRow}>
+          <Text style={styles.sectionTitle}>Pipeline</Text>
+          <Text style={styles.sectionMeta}>{deals.length}</Text>
+        </View>
+
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator
@@ -212,8 +219,18 @@ export default function DealsScreen() {
 const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.background },
   pad: { padding: 16, paddingBottom: 40 },
+  hero: { marginBottom: 2 },
   h1: { fontSize: 24, fontWeight: "600", color: colors.ink },
   sub: { marginTop: 6, color: colors.muted, marginBottom: 12 },
+  sectionRow: {
+    marginTop: 2,
+    marginBottom: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  sectionTitle: { fontSize: 16, fontWeight: "700", color: colors.ink, letterSpacing: -0.2 },
+  sectionMeta: { fontSize: 12, color: colors.muted, fontWeight: "600" },
   form: {
     borderWidth: 1,
     borderColor: colors.border,

@@ -112,8 +112,10 @@ export default function ClientsScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.pad}>
-      <Text style={styles.h1}>Clients</Text>
-      <Text style={styles.sub}>Contact context next to every deal.</Text>
+      <View style={styles.hero}>
+        <Text style={styles.h1}>Clients</Text>
+        <Text style={styles.sub}>Contact context next to every deal.</Text>
+      </View>
 
       {!offline && (
         <View style={styles.form}>
@@ -155,7 +157,10 @@ export default function ClientsScreen() {
         </View>
       )}
 
-      <Text style={styles.section}>All clients</Text>
+      <View style={styles.sectionRow}>
+        <Text style={styles.section}>All clients</Text>
+        <Text style={styles.sectionMeta}>{clients.length}</Text>
+      </View>
       {clients.length === 0 && (
         <Text style={styles.empty}>No clients yet.</Text>
       )}
@@ -177,6 +182,7 @@ export default function ClientsScreen() {
 const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.background },
   pad: { padding: 20, paddingBottom: 40 },
+  hero: { marginBottom: 2 },
   h1: { fontSize: 26, fontWeight: "700", color: colors.ink, letterSpacing: -0.5 },
   sub: { marginTop: 6, color: colors.muted, marginBottom: 16, fontSize: 15 },
   form: {
@@ -206,13 +212,19 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   btnTxt: { color: "#fff", fontWeight: "700", fontSize: 15 },
+  sectionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
   section: {
     fontSize: 17,
     fontWeight: "700",
-    marginBottom: 10,
     color: colors.ink,
     letterSpacing: -0.3,
   },
+  sectionMeta: { fontSize: 12, color: colors.muted, fontWeight: "600" },
   card: {
     flexDirection: "row",
     alignItems: "center",

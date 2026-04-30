@@ -45,11 +45,15 @@ async function createClient(formData: FormData) {
 export default async function ClientsPage() {
   if (isOfflineDemo()) {
     return (
-      <div className="space-y-10">
+      <div className="page-stack">
         <PageHeader
           title="Clients"
           description="Contact context next to every deal."
         />
+        <div className="panel-header">
+          <h2 className="text-sm font-semibold text-foreground">All clients</h2>
+          <span className="text-xs text-muted">{demoClients.length} items</span>
+        </div>
         <ul className="surface-panel divide-y divide-border">
           {demoClients.map((c) => (
             <li key={c.id} className="flex items-center gap-4 px-4 py-4 sm:px-5">
@@ -97,7 +101,7 @@ export default async function ClientsPage() {
     : { data: [] as ClientRow[] };
 
   return (
-    <div className="space-y-10">
+    <div className="page-stack">
       <PageHeader
         title="Clients"
         description="Keep contact context next to every deal."
@@ -114,7 +118,7 @@ export default async function ClientsPage() {
           action={createClient}
           className="surface-panel overflow-hidden"
         >
-          <div className="border-b border-border px-6 py-4">
+          <div className="panel-header">
             <h2 className="text-sm font-semibold text-foreground">New client</h2>
           </div>
           <div className="grid gap-4 p-6 md:grid-cols-2">
@@ -149,7 +153,10 @@ export default async function ClientsPage() {
           </div>
         </form>
       )}
-
+      <div className="panel-header">
+        <h2 className="text-sm font-semibold text-foreground">All clients</h2>
+        <span className="text-xs text-muted">{(clients ?? []).length} items</span>
+      </div>
       <ul className="surface-panel divide-y divide-border">
         {(clients ?? []).length === 0 && ws && (
           <li className="px-4 py-8 text-center text-sm text-muted">
