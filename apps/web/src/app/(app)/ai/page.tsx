@@ -36,26 +36,44 @@ export default function AiPage() {
         </div>
       )}
 
-      <div className="surface-panel overflow-hidden">
-        <div className="panel-header sm:px-8">
+      <section className="section-stack">
+        <div className="panel-header">
           <div className="flex items-center gap-2">
             <Sparkles size={14} strokeWidth={2} className="text-accent" />
-            <p className="text-sm font-semibold text-foreground">Where to use AI</p>
+            <p className="text-sm font-semibold text-foreground">Feature showcase</p>
           </div>
         </div>
-        <ul className="space-y-3 p-6 text-sm leading-relaxed text-muted sm:p-8">
-          <li className="flex gap-3">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/50" />
-            <span>
-              Open any <Link href="/deals" className="prose-link">deal</Link> and add a note — then run
-              summary, extract actions, or draft a follow-up. Results stay on the deal timeline.
-            </span>
-          </li>
-          <li className="flex gap-3">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-muted/40" />
-            <span>AI never auto-sends email or mutates core deal fields without your action.</span>
-          </li>
-        </ul>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <article className="feature-card">
+            <p className="text-sm font-semibold text-foreground">Deal summarization</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              Generate concise recaps from notes and keep the latest context on every timeline.
+            </p>
+          </article>
+          <article className="feature-card">
+            <p className="text-sm font-semibold text-foreground">Action extraction</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              Convert meeting notes into follow-up tasks and route them to your execution list.
+            </p>
+          </article>
+          <article className="feature-card">
+            <p className="text-sm font-semibold text-foreground">Draft follow-ups</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              Draft personalized replies and keep full control before any message is sent.
+            </p>
+          </article>
+          <article className="feature-card">
+            <p className="text-sm font-semibold text-foreground">Workspace-safe by design</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              AI never mutates core records without explicit user action and visible approval.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <div className="surface-panel p-6 text-sm leading-relaxed text-muted">
+        Open any <Link href="/deals" className="prose-link">deal</Link> and add a note to run summary,
+        extract actions, or draft a follow-up. Results are tied to your activity timeline.
       </div>
     </div>
   );

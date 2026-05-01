@@ -7,6 +7,15 @@ import { getSupabaseServer } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 
+const stageHeaderClass: Record<DealStage, string> = {
+  lead: "kanban-col-lead",
+  contacted: "kanban-col-contacted",
+  proposal_sent: "kanban-col-proposal",
+  negotiation: "kanban-col-negotiation",
+  won: "kanban-col-won",
+  lost: "kanban-col-lost",
+};
+
 function PriorityDot({ priority }: { priority: string }) {
   const color =
     priority === "high"
@@ -68,7 +77,7 @@ export default async function DealsPage() {
                   key={stage}
                   className="surface-panel flex w-56 shrink-0 flex-col"
                 >
-                  <div className="border-b border-border bg-background/40 px-3 py-3">
+                  <div className={`border-b px-3 py-3 ${stageHeaderClass[stage]}`}>
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                         {DEAL_STAGE_LABELS[stage]}
@@ -244,7 +253,7 @@ export default async function DealsPage() {
                 key={stage}
                 className="surface-panel flex w-56 shrink-0 flex-col"
               >
-                <div className="border-b border-border bg-background/40 px-3 py-3">
+                <div className={`border-b px-3 py-3 ${stageHeaderClass[stage]}`}>
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                       {DEAL_STAGE_LABELS[stage]}
