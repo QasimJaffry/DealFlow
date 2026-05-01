@@ -1,10 +1,11 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { colors } from "@dealflow/ui";
 import { Tabs } from "expo-router";
 
-import { useClientOnlyValue } from "@/components/useClientOnlyValue";
-
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
+
+const TAB_BG = "#0F172A";
+const TAB_ACTIVE = "#14B8A6";
+const TAB_INACTIVE = "#64748B";
 
 function TabIcon({
   base,
@@ -16,41 +17,34 @@ function TabIcon({
   color: string;
 }) {
   const name = (focused ? base : `${base}-outline`) as IoniconName;
-  return <Ionicons name={name} size={22} color={color} style={{ marginBottom: -3 }} />;
+  return <Ionicons name={name} size={23} color={color} />;
 }
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: colors.muted,
+        tabBarActiveTintColor: TAB_ACTIVE,
+        tabBarInactiveTintColor: TAB_INACTIVE,
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
-          borderTopWidth: 1,
-          paddingTop: 4,
-          height: 58,
+          backgroundColor: TAB_BG,
+          borderTopWidth: 0,
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: 0.25,
+          shadowRadius: 20,
+          elevation: 24,
+          height: 72,
+          paddingTop: 10,
+          paddingBottom: 16,
         },
         tabBarLabelStyle: {
           fontSize: 10,
           fontWeight: "600",
-          letterSpacing: 0.2,
-          marginBottom: 4,
+          letterSpacing: 0.3,
+          marginTop: 2,
         },
-        headerShown: useClientOnlyValue(false, true),
-        headerStyle: {
-          backgroundColor: colors.surface,
-          borderBottomColor: colors.border,
-          borderBottomWidth: 1,
-          elevation: 0,
-          shadowOpacity: 0,
-        },
-        headerTitleStyle: {
-          fontWeight: "600",
-          fontSize: 16,
-          color: colors.ink,
-        },
+        headerShown: false,
       }}
     >
       <Tabs.Screen
