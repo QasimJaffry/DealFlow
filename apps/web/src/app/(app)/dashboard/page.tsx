@@ -13,7 +13,11 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { StatCard } from "@/components/ui/stat-card";
 
+const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
 export default async function DashboardPage() {
+  const todayMondayIndex = (new Date().getDay() + 6) % 7;
+
   if (isOfflineDemo()) {
     const activeDeals = demoActiveDealsCount();
     const overdueTasks = demoOverdueTasksCount();
@@ -24,20 +28,39 @@ export default async function DashboardPage() {
       <div className="page-stack">
         <PageHeader
           title="Dashboard"
-          description="Pipeline health and what changed recently across your workspace."
+          description="Good morning. Pipeline health and recent momentum across your workspace."
         />
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Active deals" value={activeDeals} icon={TrendingUp} />
+          <StatCard label="Active deals" value={activeDeals} icon={TrendingUp} tone="teal" />
           <StatCard
             label="Overdue tasks"
             value={overdueTasks}
             icon={AlertCircle}
             danger={overdueTasks > 0}
+            tone="red"
           />
-          <StatCard label="Open tasks" value={openTasks} icon={ListTodo} />
-          <StatCard label="AI drafts (week)" value={aiDrafts} icon={Sparkles} accent />
+          <StatCard label="Open tasks" value={openTasks} icon={ListTodo} tone="blue" />
+          <StatCard label="AI drafts (week)" value={aiDrafts} icon={Sparkles} accent tone="purple" />
         </div>
+
+        <section className="surface-panel p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">This week</p>
+            <span className="badge badge-in-progress">In motion</span>
+          </div>
+          <div className="week-strip">
+            {weekDays.map((day, idx) => (
+              <div
+                key={day}
+                className={`week-strip-day ${idx === todayMondayIndex ? "week-strip-day--active" : ""}`}
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">{day}</p>
+                <p className="mt-1 text-sm font-semibold">{idx === todayMondayIndex ? "Today" : "Focus"}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
           <section className="section-stack">
@@ -45,16 +68,26 @@ export default async function DashboardPage() {
               <h2 className="text-sm font-semibold text-foreground">Recent activity</h2>
               <span className="text-xs text-muted">{recent.length} items</span>
             </div>
-            <ul className="surface-panel divide-y divide-border">
-              {recent.map((r) => (
-                <li
-                  key={`${r.title}-${r.created_at}`}
-                  className="list-row-interactive flex items-center justify-between gap-4 px-4 py-3.5 text-sm sm:px-6"
-                >
-                  <span className="text-foreground">{r.title || r.type}</span>
-                  <span className="shrink-0 text-xs text-muted">
-                    {new Date(r.created_at).toLocaleString()}
+            <ul className="surface-panel">
+              {recent.map((r, idx) => (
+                <li key={`${r.title}-${r.created_at}`} className="timeline-row list-row-interactive items-start">
+                  <span
+                    className={`timeline-icon ${
+                      idx % 4 === 0
+                        ? "timeline-icon-blue"
+                        : idx % 4 === 1
+                          ? "timeline-icon-green"
+                          : idx % 4 === 2
+                            ? "timeline-icon-amber"
+                            : "timeline-icon-purple"
+                    }`}
+                  >
+                    •
                   </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-foreground">{r.title || r.type}</p>
+                    <p className="mt-0.5 text-xs text-muted">{new Date(r.created_at).toLocaleString()}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -161,16 +194,37 @@ export default async function DashboardPage() {
 
       {wsId && (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Active deals" value={activeDeals} icon={TrendingUp} />
+          <StatCard label="Active deals" value={activeDeals} icon={TrendingUp} tone="teal" />
           <StatCard
             label="Overdue tasks"
             value={overdueTasks}
             icon={AlertCircle}
             danger={overdueTasks > 0}
+            tone="red"
           />
-          <StatCard label="Open tasks" value={openTasks} icon={ListTodo} />
-          <StatCard label="AI drafts (week)" value={aiDraftsWeek} icon={Sparkles} accent />
+          <StatCard label="Open tasks" value={openTasks} icon={ListTodo} tone="blue" />
+          <StatCard label="AI drafts (week)" value={aiDraftsWeek} icon={Sparkles} accent tone="purple" />
         </div>
+      )}
+
+      {wsId && (
+        <section className="surface-panel p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">This week</p>
+            <span className="badge badge-in-progress">In motion</span>
+          </div>
+          <div className="week-strip">
+            {weekDays.map((day, idx) => (
+              <div
+                key={day}
+                className={`week-strip-day ${idx === todayMondayIndex ? "week-strip-day--active" : ""}`}
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">{day}</p>
+                <p className="mt-1 text-sm font-semibold">{idx === todayMondayIndex ? "Today" : "Focus"}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
@@ -179,7 +233,7 @@ export default async function DashboardPage() {
             <h2 className="text-sm font-semibold text-foreground">Recent activity</h2>
             <span className="text-xs text-muted">{wsId ? `${recent.length} items` : "Workspace required"}</span>
           </div>
-          <ul className="surface-panel divide-y divide-border">
+          <ul className="surface-panel">
             {!wsId && (
               <li className="px-4 py-4 text-sm text-muted">No workspace yet.</li>
             )}
@@ -188,15 +242,25 @@ export default async function DashboardPage() {
                 No activity yet. Add a note on a deal to populate your timeline.
               </li>
             )}
-            {recent.map((r) => (
-              <li
-                key={`${r.title}-${r.created_at}`}
-                className="list-row-interactive flex items-center justify-between gap-4 px-4 py-3.5 text-sm sm:px-6"
-              >
-                <span className="text-foreground">{r.title || r.type}</span>
-                <span className="shrink-0 text-xs text-muted">
-                  {new Date(r.created_at).toLocaleString()}
+            {recent.map((r, idx) => (
+              <li key={`${r.title}-${r.created_at}`} className="timeline-row list-row-interactive items-start">
+                <span
+                  className={`timeline-icon ${
+                    idx % 4 === 0
+                      ? "timeline-icon-blue"
+                      : idx % 4 === 1
+                        ? "timeline-icon-green"
+                        : idx % 4 === 2
+                          ? "timeline-icon-amber"
+                          : "timeline-icon-purple"
+                  }`}
+                >
+                  •
                 </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm text-foreground">{r.title || r.type}</p>
+                  <p className="mt-0.5 text-xs text-muted">{new Date(r.created_at).toLocaleString()}</p>
+                </div>
               </li>
             ))}
           </ul>

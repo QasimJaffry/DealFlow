@@ -5,9 +5,15 @@ import { getSupabaseServer } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 
+function avatarColor(name: string) {
+  const variants = ["avatar-teal", "avatar-blue", "avatar-purple", "avatar-amber"];
+  const idx = name.length % variants.length;
+  return variants[idx];
+}
+
 function Initials({ name }: { name: string }) {
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm font-semibold text-accent">
+    <div className={`avatar-initials h-10 w-10 rounded-xl text-sm ${avatarColor(name)}`}>
       {name.charAt(0).toUpperCase()}
     </div>
   );
@@ -54,13 +60,13 @@ export default async function ClientsPage() {
           <h2 className="text-sm font-semibold text-foreground">All clients</h2>
           <span className="text-xs text-muted">{demoClients.length} items</span>
         </div>
-        <ul className="surface-panel divide-y divide-border">
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {demoClients.map((c) => (
-            <li key={c.id} className="flex items-center gap-4 px-4 py-4 sm:px-5">
+            <li key={c.id} className="surface-panel flex items-start gap-4 p-4">
               <Initials name={c.name} />
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-medium text-foreground">{c.name}</p>
-                <p className="text-sm text-muted">
+                <p className="mt-1 text-sm text-muted">
                   {[c.company, c.email, c.phone].filter(Boolean).join(" · ")}
                 </p>
               </div>
@@ -157,21 +163,21 @@ export default async function ClientsPage() {
         <h2 className="text-sm font-semibold text-foreground">All clients</h2>
         <span className="text-xs text-muted">{(clients ?? []).length} items</span>
       </div>
-      <ul className="surface-panel divide-y divide-border">
+      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {(clients ?? []).length === 0 && ws && (
-          <li className="px-4 py-8 text-center text-sm text-muted">
+          <li className="surface-panel px-4 py-8 text-center text-sm text-muted sm:col-span-2 xl:col-span-3">
             No clients yet. Add your first contact above.
           </li>
         )}
         {(clients ?? []).map((c: ClientRow) => (
           <li
             key={c.id}
-            className="list-row-interactive flex items-center gap-4 px-4 py-3.5 sm:px-5"
+            className="surface-panel list-row-interactive flex items-start gap-4 p-4"
           >
             <Initials name={c.name} />
             <div className="min-w-0 flex-1">
               <p className="font-medium text-foreground">{c.name}</p>
-              <p className="text-sm text-muted">
+              <p className="mt-1 text-sm text-muted">
                 {[c.company, c.email].filter(Boolean).join(" · ") || "—"}
               </p>
             </div>

@@ -5,6 +5,14 @@ import { getSupabaseServer } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 
+const statusOrder = ["todo", "in_progress", "done", "cancelled"] as const;
+const statusTitle: Record<string, string> = {
+  todo: "To do",
+  in_progress: "In progress",
+  done: "Done",
+  cancelled: "Cancelled",
+};
+
 function StatusBadge({ status }: { status: string }) {
   const base =
     "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide";
@@ -67,34 +75,63 @@ async function createTask(formData: FormData) {
 export default async function TasksPage() {
   if (isOfflineDemo()) {
     const tasks = demoTasks;
+    const completion = tasks.length
+      ? Math.round((tasks.filter((task) => task.status === "done").length / tasks.length) * 100)
+      : 0;
     return (
-      <div className="space-y-10">
+      <div className="page-stack">
         <PageHeader
           title="Tasks"
           description="Work items across deals — due dates and status at a glance."
         />
-        <ul className="surface-panel divide-y divide-border">
-          {tasks.map((t) => {
-            const dealLabel = demoDealTitle(t.deal_id);
+        <section className="surface-panel p-4">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-sm font-semibold text-foreground">Progress</p>
+            <span className="text-xs font-semibold text-muted">{completion}% complete</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${completion}%` }} />
+          </div>
+        </section>
+
+        <div className="grid gap-4 xl:grid-cols-2">
+          {statusOrder.map((group) => {
+            const grouped = tasks.filter((task) => task.status === group);
             return (
-              <li
-                key={t.id}
-                className="list-row-interactive flex flex-col gap-2 px-4 py-3.5 text-sm sm:px-5 md:flex-row md:items-center md:justify-between"
-              >
-                <div className="min-w-0">
-                  <span className="font-medium text-foreground">{t.title}</span>
-                  {dealLabel && (
-                    <p className="mt-0.5 text-xs text-muted">Deal · {dealLabel}</p>
+              <section key={group} className="surface-panel overflow-hidden">
+                <div className="panel-header">
+                  <h2 className="text-sm font-semibold text-foreground">{statusTitle[group]}</h2>
+                  <span className="text-xs text-muted">{grouped.length}</span>
+                </div>
+                <ul>
+                  {grouped.length === 0 && (
+                    <li className="px-4 py-4 text-sm text-muted">No tasks in this section.</li>
                   )}
-                </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <StatusBadge status={t.status} />
-                  {t.due_at && <DueDate iso={t.due_at} status={t.status} />}
-                </div>
-              </li>
+                  {grouped.map((t) => {
+                    const dealLabel = demoDealTitle(t.deal_id);
+                    return (
+                      <li
+                        key={t.id}
+                        className="list-row-interactive flex flex-col gap-2 border-b border-border px-4 py-3.5 text-sm last:border-b-0 sm:px-5 md:flex-row md:items-center md:justify-between"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-medium text-foreground">{t.title}</span>
+                          {dealLabel && (
+                            <p className="mt-0.5 text-xs text-muted">Deal · {dealLabel}</p>
+                          )}
+                        </div>
+                        <div className="flex shrink-0 flex-wrap items-center gap-2">
+                          <StatusBadge status={t.status} />
+                          {t.due_at && <DueDate iso={t.due_at} status={t.status} />}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             );
           })}
-        </ul>
+        </div>
       </div>
     );
   }
@@ -128,9 +165,12 @@ export default async function TasksPage() {
         .eq("workspace_id", ws)
         .order("due_at", { ascending: true, nullsFirst: false })
     : { data: [] as TaskRow[] };
+  const completion = (tasks ?? []).length
+    ? Math.round((((tasks ?? []).filter((task: TaskRow) => task.status === "done").length) / (tasks ?? []).length) * 100)
+    : 0;
 
   return (
-    <div className="space-y-10">
+    <div className="page-stack">
       <PageHeader
         title="Tasks"
         description="Work items across deals — approve AI suggestions here later."
@@ -170,23 +210,48 @@ export default async function TasksPage() {
         </form>
       )}
 
-      <ul className="surface-panel divide-y divide-border">
-        {(tasks ?? []).length === 0 && ws && (
-          <li className="px-4 py-8 text-center text-sm text-muted">No tasks yet.</li>
-        )}
-        {(tasks ?? []).map((t: TaskRow) => (
-          <li
-            key={t.id}
-            className="list-row-interactive flex flex-col gap-2 px-4 py-3.5 text-sm sm:px-5 md:flex-row md:items-center md:justify-between"
-          >
-            <span className="font-medium text-foreground">{t.title}</span>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <StatusBadge status={t.status} />
-              {t.due_at && <DueDate iso={t.due_at} status={t.status} />}
-            </div>
-          </li>
-        ))}
-      </ul>
+      {ws && (
+        <section className="surface-panel p-4">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-sm font-semibold text-foreground">Progress</p>
+            <span className="text-xs font-semibold text-muted">{completion}% complete</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${completion}%` }} />
+          </div>
+        </section>
+      )}
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        {statusOrder.map((group) => {
+          const grouped = (tasks ?? []).filter((task: TaskRow) => task.status === group);
+          return (
+            <section key={group} className="surface-panel overflow-hidden">
+              <div className="panel-header">
+                <h2 className="text-sm font-semibold text-foreground">{statusTitle[group]}</h2>
+                <span className="text-xs text-muted">{grouped.length}</span>
+              </div>
+              <ul>
+                {grouped.length === 0 && (
+                  <li className="px-4 py-4 text-sm text-muted">No tasks in this section.</li>
+                )}
+                {grouped.map((t: TaskRow) => (
+                  <li
+                    key={t.id}
+                    className="list-row-interactive flex flex-col gap-2 border-b border-border px-4 py-3.5 text-sm last:border-b-0 sm:px-5 md:flex-row md:items-center md:justify-between"
+                  >
+                    <span className="font-medium text-foreground">{t.title}</span>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      <StatusBadge status={t.status} />
+                      {t.due_at && <DueDate iso={t.due_at} status={t.status} />}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
