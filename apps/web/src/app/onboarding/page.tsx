@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
+import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 import {
   getSupabaseBrowser,
@@ -120,6 +121,12 @@ export default function OnboardingPage() {
   return (
     <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4 py-12 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))]">
       <div className="surface-modal w-full max-w-[420px] p-8 sm:p-10">
+        <div className="mb-6 flex items-center gap-2">
+          <BrandMark size={22} className="shrink-0 ring-1 ring-black/[0.06]" />
+          <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-foreground/60">
+            Dealflow AI
+          </span>
+        </div>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground sm:text-3xl">
           Name your workspace
         </h1>

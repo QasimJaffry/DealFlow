@@ -10,3 +10,5 @@ dist
 .DS_Store
 coverage
 .npm-cache
+# Local AI image exports (repo logo: apps/web/public/brand/dealflow-icon.png)
+ChatGPT Image*.png

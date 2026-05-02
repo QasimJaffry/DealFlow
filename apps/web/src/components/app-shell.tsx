@@ -3,6 +3,7 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
+import { BrandMark } from "@/components/brand-mark";
 import {
   LayoutDashboard,
   Users,
@@ -126,9 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           href="/dashboard"
           className="mb-6 flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/6"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-teal-400 to-teal-600 shadow-sm">
-            <TrendingUp size={15} strokeWidth={2.5} className="text-white" />
-          </span>
+          <BrandMark size={30} className="shrink-0 shadow-sm ring-1 ring-white/15" />
           <div className="min-w-0">
             <span className="block font-[family-name:var(--font-display)] text-[15px] font-semibold tracking-tight text-white">
               Dealflow AI
@@ -167,9 +166,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm md:hidden">
           <div className="flex items-center justify-between px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
             <Link href="/dashboard" className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-teal-400 to-teal-600">
-                <TrendingUp size={13} strokeWidth={2.5} className="text-white" />
-              </span>
+              <BrandMark size={26} className="shrink-0 ring-1 ring-black/[0.06]" />
               <span className="font-[family-name:var(--font-display)] text-[15px] font-semibold tracking-tight text-foreground">
                 Dealflow AI
               </span>
