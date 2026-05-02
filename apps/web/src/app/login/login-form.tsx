@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
-import { TrendingUp } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 
@@ -96,7 +96,7 @@ export function LoginForm() {
     <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4 py-12 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))]">
       <div className="surface-modal w-full max-w-[420px] p-8 sm:p-10">
         <div className="mb-7 flex items-center gap-2">
-          <TrendingUp size={15} strokeWidth={2.5} className="shrink-0 text-accent" />
+          <BrandMark size={22} className="shrink-0 ring-1 ring-black/[0.06]" />
           <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-foreground/60">
             Dealflow AI
           </span>

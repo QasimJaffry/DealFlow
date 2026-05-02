@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TrendingUp, AlertCircle, Sparkles } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 import {
   demoActiveDealsCount,
@@ -20,7 +21,7 @@ export default async function HomePage() {
       <div className="mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-center gap-16 px-4 py-16 sm:px-6 sm:py-20 lg:flex-row lg:items-center lg:gap-20 lg:px-10 lg:py-28">
         <div className="flex-1 space-y-8">
           <div className="flex items-center gap-2.5">
-            <TrendingUp size={15} strokeWidth={2.5} className="text-accent" />
+            <BrandMark size={22} className="ring-1 ring-black/[0.06]" />
             <p className="text-sm font-semibold tracking-wide text-accent">
               Dealflow AI
             </p>
