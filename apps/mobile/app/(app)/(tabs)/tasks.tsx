@@ -18,6 +18,7 @@ import { demoDealTitle, demoTasks } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
+import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type TaskRow = {
   id: string;
@@ -62,8 +63,10 @@ export default function TasksScreen() {
 
   const load = useCallback(async () => {
     if (offline) {
-      setTasks(
-        demoTasks.map((t) => ({ ...t, dealTitle: demoDealTitle(t.deal_id) })) as TaskRow[],
+      setTasks((prev) =>
+        prev.length
+          ? prev
+          : (demoTasks.map((t) => ({ ...t, dealTitle: demoDealTitle(t.deal_id) })) as TaskRow[]),
       );
       setLoading(false);
       return;
@@ -92,7 +95,29 @@ export default function TasksScreen() {
 
   async function createTask() {
     if (!title.trim()) { Alert.alert("Title required"); return; }
-    if (offline) { Alert.alert("Demo", "Tasks are read-only in demo mode."); return; }
+    if (offline) {
+      let due: string | null = null;
+      if (dueAt.trim()) {
+        const t = new Date(dueAt.trim());
+        if (!Number.isNaN(t.getTime())) due = t.toISOString();
+      }
+      setTasks((prev) => [
+        {
+          id: `offline-task-${Date.now()}`,
+          title: title.trim(),
+          status: "todo",
+          priority: "medium",
+          due_at: due,
+          deal_id: null,
+          dealTitle: null,
+        },
+        ...prev,
+      ]);
+      setTitle("");
+      setDueAt("");
+      setFormOpen(false);
+      return;
+    }
     if (!supabase) return;
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { Alert.alert("Sign in required"); return; }
@@ -121,6 +146,7 @@ export default function TasksScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
+      <PreviewUserChip />
       {/* Header — progress bar shows completion at a glance */}
       <View style={styles.headerCard}>
         <View style={styles.headerTop}>
@@ -135,14 +161,12 @@ export default function TasksScreen() {
                 <Text style={styles.overdueTagText}>{overdue.length} overdue</Text>
               </View>
             )}
-            {!offline && (
-              <Pressable
-                style={[styles.addBtn, formOpen && styles.addBtnActive]}
-                onPress={() => setFormOpen((v) => !v)}
-              >
-                <Ionicons name={formOpen ? "close" : "add"} size={22} color="rgba(255,255,255,0.9)" />
-              </Pressable>
-            )}
+            <Pressable
+              style={[styles.addBtn, formOpen && styles.addBtnActive]}
+              onPress={() => setFormOpen((v) => !v)}
+            >
+              <Ionicons name={formOpen ? "close" : "add"} size={22} color="rgba(255,255,255,0.9)" />
+            </Pressable>
           </View>
         </View>
         <View style={styles.progressRow}>
@@ -157,11 +181,11 @@ export default function TasksScreen() {
       {loading && <ActivityIndicator color={colors.accent} style={{ marginBottom: 16 }} />}
 
       {/* Create form */}
-      {formOpen && !offline && (
+      {formOpen && (
         <View style={styles.form}>
           <TextInput
             style={styles.input}
-            placeholder="Task title *"
+            placeholder="Premium delivery task title *"
             placeholderTextColor={colors.muted}
             value={title}
             onChangeText={setTitle}

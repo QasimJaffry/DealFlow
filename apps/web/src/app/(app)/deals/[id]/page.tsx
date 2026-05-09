@@ -517,7 +517,7 @@ function DealDetailSupabase({ id }: { id: string }) {
           className="input-field input-field--textarea mt-4"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Met with client — budget confirmed for phase 1…"
+          placeholder="Stakeholder call recap: premium package approved, legal redlines pending..."
         />
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Button
@@ -591,7 +591,7 @@ function DealDetailSupabase({ id }: { id: string }) {
               className={fieldClass}
               value={reminderTitle}
               onChange={(e) => setReminderTitle(e.target.value)}
-              placeholder="Follow up on proposal"
+              placeholder="Follow up on legal review and signature timeline"
             />
           </div>
           <div>

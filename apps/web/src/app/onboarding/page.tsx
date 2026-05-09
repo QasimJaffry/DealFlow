@@ -89,25 +89,8 @@ export default function OnboardingPage() {
 
   if (!supabase) {
     if (isOfflineDemoClient()) {
-      return (
-        <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-background px-4 py-16">
-          <div className="surface-modal max-w-md p-8 text-center sm:p-10">
-            <h1 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground sm:text-2xl">
-              Workspace setup
-            </h1>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              Create an organization workspace after you sign in. You can keep
-              exploring the app from your dashboard in the meantime.
-            </p>
-            <Link
-              href="/dashboard"
-              className="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-accent px-8 text-sm font-semibold text-white transition hover:bg-accent/90"
-            >
-              Back to dashboard
-            </Link>
-          </div>
-        </div>
-      );
+      router.replace("/dashboard");
+      return null;
     }
     return (
       <div className="flex min-h-[100dvh] items-center justify-center bg-background px-6">

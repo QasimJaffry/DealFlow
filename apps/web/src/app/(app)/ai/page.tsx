@@ -16,7 +16,7 @@ export default function AiPage() {
     <div className="mx-auto max-w-3xl page-stack">
       <PageHeader
         title="AI workspace"
-        description="Summaries, action extraction, and follow-up drafts run on the server. Results are tied to your deal notes and appear on the timeline."
+        description="Generate executive summaries, extract next actions, and draft stakeholder follow-ups from notes or Whisper transcripts."
       />
 
       <div className="surface-panel p-4">
@@ -47,25 +47,25 @@ export default function AiPage() {
           <article className="feature-card">
             <p className="text-sm font-semibold text-foreground">Deal summarization</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              Generate concise recaps from notes and keep the latest context on every timeline.
+              Turn long meeting notes into concise executive recaps with clear decisions and risks.
             </p>
           </article>
           <article className="feature-card">
             <p className="text-sm font-semibold text-foreground">Action extraction</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              Convert meeting notes into follow-up tasks and route them to your execution list.
+              Convert raw notes into next steps, owners, and due-date suggestions for fast execution.
             </p>
           </article>
           <article className="feature-card">
             <p className="text-sm font-semibold text-foreground">Draft follow-ups</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              Draft personalized replies and keep full control before any message is sent.
+              Draft polished follow-up emails to buying committees while keeping final approval in your hands.
             </p>
           </article>
           <article className="feature-card">
-            <p className="text-sm font-semibold text-foreground">Workspace-safe by design</p>
+            <p className="text-sm font-semibold text-foreground">Whisper-ready workflow</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              AI never mutates core records without explicit user action and visible approval.
+              Use transcript text as input and instantly map key moments into tasks, reminders, and timeline updates.
             </p>
           </article>
         </div>

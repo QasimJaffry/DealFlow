@@ -134,7 +134,7 @@ export function FixtureDealDetail({ dealId }: { dealId: string }) {
             <input
               className={fieldReadonly}
               disabled
-              placeholder="Add a reminder"
+              placeholder="Reminder: confirm kickoff attendees and date"
             />
           </div>
           <div>

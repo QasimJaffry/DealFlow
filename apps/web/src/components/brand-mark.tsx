@@ -1,12 +1,12 @@
 import Image from "next/image";
 
-/** Squircle launcher mark — `public/brand/dealflow-icon.png`. */
+/** Circular launcher mark — `public/brand/dealflow-icon.png`. */
 export function BrandMark({
   size = 28,
   className,
 }: {
   size?: number;
-  /** e.g. `rounded-lg shadow-sm ring-1 ring-black/10` */
+  /** e.g. `shadow-sm ring-1 ring-black/10` */
   className?: string;
 }) {
   return (
@@ -16,7 +16,7 @@ export function BrandMark({
       width={size}
       height={size}
       priority
-      className={className}
+      className={`rounded-full ${className ?? ""}`}
     />
   );
 }

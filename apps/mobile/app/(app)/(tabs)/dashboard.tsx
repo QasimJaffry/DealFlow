@@ -22,6 +22,7 @@ import {
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
+import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -157,6 +158,7 @@ export default function DashboardScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
+      <PreviewUserChip />
       {/* Hero card */}
       <View style={styles.hero}>
         <View style={styles.heroMain}>

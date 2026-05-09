@@ -389,7 +389,7 @@ export default function DealDetailScreen() {
           <View style={styles.body}>
             <View style={styles.demoBanner}>
               <Ionicons name="eye-outline" size={14} color="#D97706" />
-              <Text style={styles.demoBannerTxt}>Demo mode — read-only</Text>
+              <Text style={styles.demoBannerTxt}>Workspace preview mode</Text>
             </View>
             <SectionHeader icon="document-text" label="Sample note" />
             <View style={styles.noteBox}>
@@ -522,7 +522,7 @@ export default function DealDetailScreen() {
               multiline
               value={note}
               onChangeText={setNote}
-              placeholder="Met with client, discussed terms…"
+              placeholder="Executive recap: premium scope approved, legal feedback pending..."
               placeholderTextColor={colors.muted}
               textAlignVertical="top"
             />
@@ -627,7 +627,7 @@ export default function DealDetailScreen() {
           <View style={styles.formCard}>
             <TextInput
               style={styles.formInput}
-              placeholder="Reminder title"
+              placeholder="Reminder: follow up on security questionnaire"
               placeholderTextColor={colors.muted}
               value={reminderTitle}
               onChangeText={setReminderTitle}

@@ -10,6 +10,7 @@ import {
   demoClientsCount,
 } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
+import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -35,28 +36,28 @@ const FEATURES: {
   {
     icon: "document-text",
     title: "Deal summaries",
-    desc: "Instant AI recap of a deal's full timeline — no scrolling required.",
+    desc: "Executive recap of calls and notes with decisions, risks, and next steps.",
     bg: P.tealLight,
     iconColor: P.teal,
   },
   {
     icon: "checkmark-done-circle",
     title: "Action extraction",
-    desc: "Pulls next-steps and owners out of notes automatically.",
+    desc: "Extracts action items, owners, and due-date hints from messy notes.",
     bg: P.blueLight,
     iconColor: P.blue,
   },
   {
     icon: "mail",
     title: "Follow-up drafts",
-    desc: "One-tap email drafts based on the last note or meeting.",
+    desc: "Builds polished stakeholder follow-ups you can review before sending.",
     bg: P.amberLight,
     iconColor: P.amber,
   },
   {
     icon: "mic",
     title: "Audio transcription",
-    desc: "Upload a call recording and get a searchable transcript.",
+    desc: "Whisper-ready transcript workflow for calls, interviews, and workshops.",
     bg: P.purpleLight,
     iconColor: P.purple,
   },
@@ -68,6 +69,7 @@ export default function AiScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
+      <PreviewUserChip />
       {/* Hero */}
       <View style={styles.hero}>
         <View style={styles.heroRow}>
@@ -76,7 +78,11 @@ export default function AiScreen() {
           </View>
           <View style={styles.heroText}>
             <Text style={styles.heroTitle}>AI workspace</Text>
-            <Text style={styles.heroSub}>Powered by Claude · runs server-side</Text>
+            <Text style={styles.heroSub}>
+              {fixture
+                ? "Premium demo data · sample AI + Whisper outputs"
+                : "Powered by Claude · runs server-side"}
+            </Text>
           </View>
           <View style={styles.heroDecor}>
             <Ionicons name="sparkles" size={56} color="rgba(255,255,255,0.08)" />

@@ -10,6 +10,7 @@ import {
 } from "@/lib/supabase/client";
 import { demoWorkspaceSnapshot } from "@/lib/demo-fixtures";
 import { PageHeader } from "@/components/page-header";
+import { clearPreviewAuthCookie } from "@/lib/preview-auth";
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -19,6 +20,12 @@ export default function SettingsPage() {
 
   async function signOut() {
     setMsg(null);
+    if (offlineDemo) {
+      clearPreviewAuthCookie();
+      router.replace("/login");
+      router.refresh();
+      return;
+    }
     if (!supabase) {
       setMsg("Sign-in is unavailable right now.");
       return;
@@ -32,7 +39,7 @@ export default function SettingsPage() {
     <div className="mx-auto w-full max-w-2xl page-stack">
       <PageHeader
         title="Settings"
-        description="Profile and workspace preferences — more soon."
+        description="Workspace profile, plan details, and session controls."
       />
 
       {offlineDemo && (
@@ -74,14 +81,13 @@ export default function SettingsPage() {
         <div className="p-6 sm:p-8">
           <p className="text-sm leading-relaxed text-muted">
             {offlineDemo
-              ? "You are not signed in on this device."
+              ? "You are viewing a Premium workspace preview on this device."
               : "Sign out on this device."}
           </p>
           <Button
             type="button"
             variant="secondary"
             className="mt-6 min-h-[44px]"
-            disabled={offlineDemo}
             onClick={() => void signOut()}
           >
             Sign out

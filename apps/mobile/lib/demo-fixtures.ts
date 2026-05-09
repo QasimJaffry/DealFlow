@@ -23,54 +23,54 @@ export const demoRecentActivity: {
   created_at: string;
 }[] = [
   {
-    title: "Reminder: follow up on contract",
+    title: "Premium AI brief generated for Fortune launch campaign",
     type: "reminder_set",
+    created_at: daysAgo(0.1),
+  },
+  {
+    title: "Whisper transcript attached - strategy call (42m)",
+    type: "file_upload",
     created_at: daysAgo(0.3),
   },
   {
-    title: "Deck uploaded — Q3 roadmap",
-    type: "file_upload",
-    created_at: daysAgo(0.6),
+    title: "Task created: Finalize premium retainer SOW v4",
+    type: "task_created",
+    created_at: daysAgo(0.7),
   },
   {
-    title: "Task created: Send revised SOW",
-    type: "task_created",
+    title: "Stage updated to Proposal Sent",
+    type: "status_change",
     created_at: daysAgo(1),
   },
   {
-    title: "Stage updated to Negotiation",
-    type: "status_change",
+    title: "Call logged - legal redlines and rollout milestones",
+    type: "call",
     created_at: daysAgo(1.2),
   },
   {
-    title: "Call logged — pricing alignment",
-    type: "call",
+    title: "AI follow-up draft generated for enterprise buying committee",
+    type: "ai_summary",
+    created_at: daysAgo(1.5),
+  },
+  {
+    title: "Email sent - revised pricing options (Lite / Growth / Premium)",
+    type: "email",
     created_at: daysAgo(2),
   },
   {
-    title: "AI follow-up draft generated",
-    type: "ai_summary",
-    created_at: daysAgo(2.5),
-  },
-  {
-    title: "Email sent — meeting recap",
-    type: "email",
+    title: "Note added - security review blockers and owner assignments",
+    type: "note",
     created_at: daysAgo(3),
   },
   {
-    title: "Note added",
-    type: "note",
+    title: "Meeting: executive discovery workshop",
+    type: "meeting",
     created_at: daysAgo(4),
   },
   {
-    title: "Meeting: discovery session",
-    type: "meeting",
-    created_at: daysAgo(5),
-  },
-  {
-    title: "Intro call completed",
+    title: "Intro call completed with expansion partner",
     type: "call",
-    created_at: daysAgo(7),
+    created_at: daysAgo(6),
   },
 ];
 
@@ -84,54 +84,54 @@ export const demoClients: {
   {
     id: "1",
     name: "Amina Rahman",
-    company: "Northwind Labs",
-    email: "amina@example.com",
+    company: "Northwind Ventures",
+    email: "amina@northwindventures.com",
     phone: "+1 (415) 555-0142",
   },
   {
     id: "2",
     name: "Jordan Lee",
-    company: "Riverstone Co.",
-    email: "jordan@riverstone.example",
+    company: "Riverstone Hospitality Group",
+    email: "jordan.lee@riverstonehg.com",
     phone: "+1 (646) 555-0198",
   },
   {
     id: "3",
     name: "Sam Okonkwo",
-    company: "Brightline Analytics",
-    email: "sam@brightline.example",
+    company: "Brightline Health Analytics",
+    email: "sam.okonkwo@brightlinehealth.ai",
   },
   {
     id: "4",
     name: "Priya Desai",
-    company: "Harbor & Co.",
-    email: "priya@harbor.example",
+    company: "Harbor Capital Partners",
+    email: "priya.desai@harborcap.com",
     phone: "+44 20 7946 0955",
   },
   {
     id: "5",
     name: "Marcus Chen",
-    company: "Vertex Mobility",
-    email: "marcus@vertex.example",
+    company: "Vertex Mobility Systems",
+    email: "marcus.chen@vertexmobility.com",
   },
   {
     id: "6",
     name: "Elena Vogel",
-    company: "Studio Nord",
-    email: "elena@studionord.example",
+    company: "Studio Nord Commerce",
+    email: "elena@studionord.co",
     phone: "+49 30 2215 4400",
   },
   {
     id: "7",
     name: "Diego Alvarez",
-    company: "Crescent Foods",
-    email: "diego@crescent.example",
+    company: "Crescent Foods International",
+    email: "diego.alvarez@crescentfoods.com",
   },
   {
     id: "8",
     name: "Fatima Noor",
-    company: "Skyline Education",
-    email: "fatima@skyline.example",
+    company: "Skyline Education Network",
+    email: "fatima.noor@skylineedu.org",
     phone: "+971 4 555 0180",
   },
 ];
@@ -153,84 +153,84 @@ export const demoDeals: {
 }[] = [
   {
     id: "offline-demo",
-    title: "Website + brand refresh",
+    title: "Premium Growth Retainer (12-month)",
     stage: "negotiation",
-    priority: "high",
+    priority: "urgent",
     client_id: "1",
   },
   {
     id: "demo-deal-2",
-    title: "Q2 retainer — content ops",
+    title: "Executive Content Engine + Podcast Launch",
     stage: "proposal_sent",
-    priority: "medium",
+    priority: "high",
     client_id: "2",
   },
   {
     id: "demo-deal-3",
-    title: "Workshop series (3 dates)",
+    title: "Premium Workshop Series (Quarterly Leadership Labs)",
     stage: "lead",
-    priority: "low",
+    priority: "medium",
     client_id: "3",
   },
   {
     id: "demo-deal-4",
-    title: "Mobile app MVP scoping",
+    title: "Mobile App MVP + Analytics Instrumentation",
     stage: "contacted",
     priority: "high",
     client_id: "4",
   },
   {
     id: "demo-deal-5",
-    title: "Annual support renewal",
+    title: "Enterprise Support Renewal + SLA Upgrade",
     stage: "proposal_sent",
     priority: "urgent",
     client_id: "5",
   },
   {
     id: "demo-deal-6",
-    title: "Data pipeline audit",
+    title: "Data Pipeline Audit and Observability Setup",
     stage: "lead",
     priority: "medium",
     client_id: "6",
   },
   {
     id: "demo-deal-7",
-    title: "Executive coaching — 6 mo",
+    title: "Executive Advisory Program (6 months)",
     stage: "contacted",
-    priority: "low",
+    priority: "medium",
     client_id: "7",
   },
   {
     id: "demo-deal-8",
-    title: "Partner portal integration",
+    title: "Partner Portal Integration + SSO",
     stage: "negotiation",
-    priority: "medium",
+    priority: "high",
     client_id: "8",
   },
   {
     id: "demo-deal-9",
-    title: "Conference booth + swag",
+    title: "Global Summit Activation Package",
     stage: "won",
-    priority: "medium",
+    priority: "high",
     client_id: "1",
   },
   {
     id: "demo-deal-10",
-    title: "Legacy migration (RFP)",
+    title: "Legacy Platform Migration (RFP)",
     stage: "lost",
     priority: "high",
     client_id: "2",
   },
   {
     id: "demo-deal-11",
-    title: "Newsletter relaunch",
+    title: "Thought Leadership Newsletter Relaunch",
     stage: "lead",
-    priority: "low",
+    priority: "medium",
     client_id: "3",
   },
   {
     id: "demo-deal-12",
-    title: "Security review package",
+    title: "Security and Compliance Premium Package",
     stage: "contacted",
     priority: "urgent",
     client_id: "4",
@@ -247,23 +247,23 @@ export const demoTasks: {
 }[] = [
   {
     id: "t1",
-    title: "Send revised SOW",
+    title: "Send premium retainer SOW v4 for signature",
     status: "todo",
-    priority: "high",
-    due_at: daysAgo(2),
+    priority: "urgent",
+    due_at: daysAgo(1),
     deal_id: "offline-demo",
   },
   {
     id: "t2",
-    title: "Schedule stakeholder call",
+    title: "Schedule legal + procurement alignment call",
     status: "in_progress",
-    priority: "medium",
+    priority: "high",
     due_at: null,
     deal_id: "offline-demo",
   },
   {
     id: "t3",
-    title: "Upload signed MSA",
+    title: "Upload signed MSA and DPA addendum",
     status: "todo",
     priority: "urgent",
     due_at: daysAgo(1),
@@ -271,7 +271,7 @@ export const demoTasks: {
   },
   {
     id: "t4",
-    title: "Prep workshop deck v2",
+    title: "Prepare leadership workshop deck v3",
     status: "in_progress",
     priority: "medium",
     due_at: daysFromNow(2),
@@ -279,17 +279,17 @@ export const demoTasks: {
   },
   {
     id: "t5",
-    title: "Invoice #1042 — deposit",
+    title: "Invoice #2081 - 50% kickoff deposit",
     status: "done",
-    priority: "low",
+    priority: "medium",
     due_at: daysAgo(5),
     deal_id: "demo-deal-9",
   },
   {
     id: "t6",
-    title: "Research competitor pricing",
+    title: "Benchmark premium tier pricing against 4 competitors",
     status: "todo",
-    priority: "low",
+    priority: "medium",
     due_at: daysFromNow(5),
     deal_id: "offline-demo",
   },
@@ -303,7 +303,7 @@ export const demoTasks: {
   },
   {
     id: "t8",
-    title: "CRM cleanup — duplicate contacts",
+    title: "CRM cleanup - merge duplicate enterprise contacts",
     status: "todo",
     priority: "medium",
     due_at: daysAgo(0.5),
@@ -311,7 +311,7 @@ export const demoTasks: {
   },
   {
     id: "t9",
-    title: "Record Loom for client onboarding",
+    title: "Record onboarding walkthrough for premium service team",
     status: "in_progress",
     priority: "high",
     due_at: daysFromNow(1),
@@ -319,10 +319,26 @@ export const demoTasks: {
   },
   {
     id: "t10",
-    title: "Quarterly business review prep",
+    title: "Prepare QBR narrative and KPI snapshots",
     status: "todo",
     priority: "medium",
-    due_at: daysFromNow(14),
+    due_at: daysFromNow(7),
+    deal_id: "demo-deal-5",
+  },
+  {
+    id: "t11",
+    title: "Draft statement of work for AI + Whisper pilot",
+    status: "todo",
+    priority: "high",
+    due_at: daysFromNow(3),
+    deal_id: "demo-deal-2",
+  },
+  {
+    id: "t12",
+    title: "Approve premium onboarding checklist with delivery lead",
+    status: "done",
+    priority: "medium",
+    due_at: daysAgo(2),
     deal_id: "demo-deal-5",
   },
 ];
@@ -370,10 +386,10 @@ export function demoClientsCount(): number {
 
 /** Shown on settings when browsing fixture data without auth. */
 export const demoWorkspaceSnapshot = {
-  name: "Harbor Studio",
-  memberCount: 5,
+  name: "Dealflow Advisory Group",
+  memberCount: 14,
   yourRole: "Owner" as const,
-  plan: "Team",
+  plan: "Premium",
 };
 
 function buildFixtureActivities(dealTitle: string) {
@@ -382,64 +398,64 @@ function buildFixtureActivities(dealTitle: string) {
       id: "a1",
       type: "note" as const,
       title: "Note",
-      body: `“${dealTitle}” — client confirmed budget range for phase 1. Follow up with timeline next week.`,
-      created_at: daysAgo(1),
+      body: `Client approved premium scope for "${dealTitle}" with rollout in two waves (US first, then EMEA).`,
+      created_at: daysAgo(0.8),
     },
     {
       id: "a2",
       type: "reminder_set" as const,
       title: "Reminder",
-      body: "Follow up if no reply by Friday — key stakeholder out next week.",
-      created_at: daysAgo(1.5),
+      body: "Follow up within 24h after legal redline review to keep procurement timeline on track.",
+      created_at: daysAgo(1.1),
     },
     {
       id: "a3",
       type: "file_upload" as const,
       title: "File",
-      body: "Uploaded: brand_guidelines_v3.pdf (shared folder)",
-      created_at: daysAgo(2),
+      body: "Uploaded: premium_service_catalog_v2.pdf and implementation_plan.xlsx",
+      created_at: daysAgo(1.5),
     },
     {
       id: "a4",
       type: "task_created" as const,
       title: "Task",
-      body: "Send revised SOW — captured from AI suggestions.",
-      created_at: daysAgo(2.2),
+      body: "Create timeline with milestone owners from AI action extraction.",
+      created_at: daysAgo(1.8),
     },
     {
       id: "a5",
       type: "ai_summary" as const,
       title: "AI summary",
-      body: "Themes: timeline risk on copy, strong buy-in on visual direction, legal review pending.",
-      created_at: daysAgo(3),
+      body: "Whisper transcript summary: budget approved, security review required, go-live target set for next quarter.",
+      created_at: daysAgo(2.2),
     },
     {
       id: "a6",
       type: "status_change" as const,
       title: "Stage change",
-      body: "Moved to the current stage after alignment on scope.",
-      created_at: daysAgo(3.5),
+      body: "Moved forward after stakeholder alignment on premium package and support SLA.",
+      created_at: daysAgo(2.7),
     },
     {
       id: "a7",
       type: "call" as const,
       title: "Call",
-      body: "30m sync — discussed phased rollout and handoff; send recap email.",
-      created_at: daysAgo(4),
+      body: "45m steering committee call - confirmed decision criteria and launch dependencies.",
+      created_at: daysAgo(3.3),
     },
     {
       id: "a8",
       type: "email" as const,
       title: "Email",
-      body: "Sent recap + calendar holds for design reviews (Tue/Thu).",
-      created_at: daysAgo(4.2),
+      body: "Sent premium package comparison with Lite and Growth alternatives.",
+      created_at: daysAgo(3.6),
     },
     {
       id: "a9",
       type: "meeting" as const,
       title: "Meeting",
-      body: "Discovery — pain points around handoffs between sales and delivery.",
-      created_at: daysAgo(5),
+      body: "Discovery workshop - mapped current-state handoffs and escalation paths.",
+      created_at: daysAgo(4.1),
     },
   ];
 }
@@ -461,15 +477,21 @@ function buildFixtureReminders(dealId: string): FixtureReminder[] {
   return [
     {
       id: `${dealId}-r1`,
-      title: "Follow up on open questions from last sync",
+      title: "Follow up on legal redlines and procurement checklist",
       due_at: daysFromNow(2),
       status: "pending",
     },
     {
       id: `${dealId}-r2`,
-      title: "Send proposed timeline for sign-off",
+      title: "Send implementation timeline for executive sign-off",
       due_at: daysFromNow(5),
       status: "pending",
+    },
+    {
+      id: `${dealId}-r3`,
+      title: "Confirm kickoff date and attendee list",
+      due_at: daysFromNow(7),
+      status: "sent",
     },
   ];
 }
@@ -478,41 +500,47 @@ function buildFixtureFiles(dealId: string): FixtureFile[] {
   return [
     {
       id: `${dealId}-f1`,
-      file_name: "proposal_outline.pdf",
-      size_bytes: 182_400,
+      file_name: "premium_scope_and_pricing.pdf",
+      size_bytes: 384_220,
     },
     {
       id: `${dealId}-f2`,
-      file_name: "requirements_notes.md",
-      size_bytes: 8420,
+      file_name: "whisper_transcript_enterprise_call.txt",
+      size_bytes: 54_128,
     },
     {
       id: `${dealId}-f3`,
-      file_name: "reference_creative.zip",
-      size_bytes: 2_401_200,
+      file_name: "executive_qbr_template.pptx",
+      size_bytes: 1_842_900,
+    },
+    {
+      id: `${dealId}-f4`,
+      file_name: "security_review_responses.xlsx",
+      size_bytes: 226_744,
     },
   ];
 }
 
 function buildSampleNote(dealTitle: string) {
-  return `Met with stakeholders on “${dealTitle}”. Budget band confirmed for phase 1; legal asked for MSA tweaks before execution. Design wants one more review cycle — target handoff end of month.`;
+  return `Executive team reviewed "${dealTitle}" and selected the Premium package. Procurement requested a final pass on data retention language, while product leadership asked for phased rollout KPIs. Whisper notes indicate strong urgency around reducing onboarding time this quarter.`;
 }
 
 function buildAiSummaryPreview(dealTitle: string) {
   return `Summary (${dealTitle})
 
-• Alignment: Scope and success metrics are clear; stakeholder buy-in is strong.
-• Risks: Copy and asset delivery could slip by ~1 week — flag dependencies early.
-• Decisions: Proceed with revised SOW; schedule design review blocks Tue/Thu.
+• Alignment: Buying committee aligned on Premium scope, SLA terms, and launch outcomes.
+• Risks: Security questionnaire and legal redlines could delay signature by 3-5 days.
+• Decisions: Proceed with revised SOW, schedule technical kickoff, and pre-book enablement sessions.
 
-Suggested next steps: send updated SOW, confirm review slots, share recap email to extended team.`;
+Suggested next steps: send updated SOW, assign owners to action items extracted from Whisper transcript, and confirm executive checkpoint cadence.`;
 }
 
 function buildPendingActionTitles(dealTitle: string): string[] {
   return [
-    `Finalize scope bullets for “${dealTitle.slice(0, 32)}${dealTitle.length > 32 ? "…" : ""}”`,
-    "Book 90m design review with brand + engineering",
-    "Share recap email with calendar holds",
+    `Finalize premium scope bullets for "${dealTitle.slice(0, 30)}${dealTitle.length > 30 ? "..." : ""}"`,
+    "Book 60m technical kickoff with security and platform leads",
+    "Share recap email with pricing options and next-step owners",
+    "Create tasks from Whisper transcript action items",
   ];
 }
 

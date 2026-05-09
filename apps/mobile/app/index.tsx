@@ -14,9 +14,6 @@ export default function Index() {
     );
   }
 
-  if (demoMode) {
-    return <Redirect href="/(app)/(tabs)/dashboard" />;
-  }
   if (session) {
     return <Redirect href="/(app)/(tabs)/dashboard" />;
   }

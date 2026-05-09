@@ -3,6 +3,7 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import {
   LayoutDashboard,
@@ -13,6 +14,16 @@ import {
   Settings,
   type LucideIcon,
 } from "lucide-react";
+import { readPreviewIdentity } from "@/lib/preview-auth";
+
+function initials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? "")
+    .join("") || "PU";
+}
 
 const nav: { href: string; label: string; icon: LucideIcon; color: string }[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, color: "#14b8a6" },
@@ -117,6 +128,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
+  const [previewIdentity, setPreviewIdentity] = useState<{
+    email: string | null;
+    fullName: string | null;
+  }>({ email: null, fullName: null });
+
+  useEffect(() => {
+    setPreviewIdentity(readPreviewIdentity());
+  }, []);
 
   return (
     <div className="flex min-h-[100dvh] bg-background text-foreground">
@@ -159,6 +178,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             Move active deals, clear overdue tasks, then run AI follow-up drafts.
           </p>
         </div>
+
+        {(previewIdentity.email || previewIdentity.fullName) && (
+          <div className="mt-3 rounded-xl border border-white/10 bg-white/5 p-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+              Signed in
+            </p>
+            <div className="mt-1 flex items-center gap-2">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-[10px] font-semibold text-zinc-200">
+                {initials(previewIdentity.fullName || "Preview User")}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-medium text-zinc-200">
+                  {previewIdentity.fullName || "Preview User"}
+                </p>
+                <p className="truncate text-[11px] text-zinc-400">
+                  {previewIdentity.email || "preview@dealflow.app"}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </aside>
 
       {/* Mobile header */}
@@ -171,6 +211,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Dealflow AI
               </span>
             </Link>
+            {(previewIdentity.email || previewIdentity.fullName) && (
+              <div className="flex min-w-0 items-center gap-2 rounded-full border border-border bg-background px-2 py-1">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[10px] font-semibold text-white">
+                  {initials(previewIdentity.fullName || "Preview User")}
+                </span>
+                <span className="truncate text-xs font-medium text-muted">
+                  {previewIdentity.fullName || "Preview User"}
+                </span>
+              </div>
+            )}
           </div>
           <nav
             className="flex gap-1 overflow-x-auto px-2 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

@@ -24,9 +24,6 @@ export default function LoginScreen() {
   const [fullName, setFullName] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (demoMode) {
-    return <Redirect href="/(app)/(tabs)/dashboard" />;
-  }
   if (session) {
     return <Redirect href="/(app)/(tabs)/dashboard" />;
   }
@@ -42,7 +39,7 @@ export default function LoginScreen() {
       Alert.alert("Password", "Use at least 8 characters.");
       return;
     }
-    if (!supabase) {
+    if (!supabase && !demoMode) {
       Alert.alert(
         "Unavailable",
         "Configure EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.",
@@ -57,7 +54,7 @@ export default function LoginScreen() {
           Alert.alert("Sign up", error.message);
           return;
         }
-        router.replace("/(auth)/onboarding");
+        router.replace(demoMode ? "/(app)/(tabs)/dashboard" : "/(auth)/onboarding");
         return;
       }
       const { error } = await signIn(email, password);
@@ -77,7 +74,7 @@ export default function LoginScreen() {
         <Text style={styles.title}>Welcome</Text>
         <Text style={styles.muted}>
           Add Supabase keys in .env to sign in. For a zero-config preview, omit
-          keys to use demo data on device.
+          keys to use preview mode on device.
         </Text>
         <Link href="/(app)/(tabs)/dashboard" asChild>
           <Pressable style={styles.primaryBtn}>
