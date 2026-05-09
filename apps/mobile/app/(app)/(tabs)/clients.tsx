@@ -16,6 +16,7 @@ import { demoClients } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
+import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type ClientRow = {
   id: string;
@@ -55,7 +56,11 @@ export default function ClientsScreen() {
 
   const load = useCallback(async () => {
     if (offline) {
-      setClients(demoClients.map((c) => ({ id: c.id, name: c.name, company: c.company, email: c.email })));
+      setClients((prev) =>
+        prev.length
+          ? prev
+          : demoClients.map((c) => ({ id: c.id, name: c.name, company: c.company, email: c.email })),
+      );
       return;
     }
     if (!supabase) return;
@@ -71,7 +76,23 @@ export default function ClientsScreen() {
 
   async function createClient() {
     if (!name.trim()) { Alert.alert("Name required"); return; }
-    if (offline) { Alert.alert("Demo", "Client list is read-only in demo mode."); return; }
+    if (offline) {
+      setClients((prev) => [
+        {
+          id: `offline-client-${Date.now()}`,
+          name: name.trim(),
+          company: company.trim() || null,
+          email: email.trim() || null,
+        },
+        ...prev,
+      ]);
+      setName("");
+      setCompany("");
+      setEmail("");
+      setPhone("");
+      setFormOpen(false);
+      return;
+    }
     if (!supabase) return;
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { Alert.alert("Sign in required"); return; }
@@ -88,6 +109,7 @@ export default function ClientsScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
+      <PreviewUserChip />
       {/* Header — avatar strip shows your network at a glance */}
       <View style={styles.headerCard}>
         <View style={styles.headerTop}>
@@ -114,14 +136,12 @@ export default function ClientsScreen() {
               </View>
             )}
           </View>
-          {!offline && (
-            <Pressable
-              style={[styles.addBtn, formOpen && styles.addBtnActive]}
-              onPress={() => setFormOpen((v) => !v)}
-            >
-              <Ionicons name={formOpen ? "close" : "add"} size={22} color="rgba(255,255,255,0.9)" />
-            </Pressable>
-          )}
+          <Pressable
+            style={[styles.addBtn, formOpen && styles.addBtnActive]}
+            onPress={() => setFormOpen((v) => !v)}
+          >
+            <Ionicons name={formOpen ? "close" : "add"} size={22} color="rgba(255,255,255,0.9)" />
+          </Pressable>
         </View>
         <Text style={styles.headerEyebrow}>YOUR NETWORK</Text>
         <Text style={styles.headerTitle}>Clients</Text>
@@ -131,7 +151,7 @@ export default function ClientsScreen() {
       </View>
 
       {/* Create form */}
-      {formOpen && !offline && (
+      {formOpen && (
         <View style={styles.form}>
           <Text style={styles.formTitle}>New client</Text>
           <TextInput

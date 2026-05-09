@@ -21,6 +21,7 @@ import { demoClientName, demoDeals } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
+import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type DealRow = {
   id: string;
@@ -59,7 +60,7 @@ export default function DealsScreen() {
 
   const load = useCallback(async () => {
     if (offline) {
-      setDeals(demoDeals as DealRow[]);
+      setDeals((prev) => (prev.length ? prev : (demoDeals as DealRow[])));
       return;
     }
     if (!supabase) return;
@@ -79,7 +80,22 @@ export default function DealsScreen() {
 
   async function createDeal() {
     if (!title.trim()) { Alert.alert("Title required"); return; }
-    if (offline) { Alert.alert("Demo", "Kanban is read-only in demo mode."); return; }
+    if (offline) {
+      setDeals((prev) => [
+        {
+          id: `offline-deal-${Date.now()}`,
+          title: title.trim(),
+          stage: "lead",
+          client_id: clientId,
+          priority: "medium",
+        },
+        ...prev,
+      ]);
+      setTitle("");
+      setClientId(null);
+      setFormOpen(false);
+      return;
+    }
     if (!supabase) return;
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) { Alert.alert("Sign in required"); return; }
@@ -108,6 +124,7 @@ export default function DealsScreen() {
   return (
     <ScrollView horizontal={false} style={styles.scroll}>
       <View style={[styles.pad, { paddingTop: 20 + insets.top }]}>
+        <PreviewUserChip />
         {/* Header — dark command bar with live stage counts */}
         <View style={styles.headerCard}>
           <View style={styles.headerTop}>
@@ -115,14 +132,12 @@ export default function DealsScreen() {
               <Text style={styles.headerEyebrow}>YOUR PIPELINE</Text>
               <Text style={styles.headerTitle}>Pipeline</Text>
             </View>
-            {!offline && (
-              <Pressable
-                style={[styles.addBtn, formOpen && styles.addBtnActive]}
-                onPress={() => setFormOpen((v) => !v)}
-              >
-                <Ionicons name={formOpen ? "close" : "add"} size={22} color="rgba(255,255,255,0.9)" />
-              </Pressable>
-            )}
+            <Pressable
+              style={[styles.addBtn, formOpen && styles.addBtnActive]}
+              onPress={() => setFormOpen((v) => !v)}
+            >
+              <Ionicons name={formOpen ? "close" : "add"} size={22} color="rgba(255,255,255,0.9)" />
+            </Pressable>
           </View>
           <Text style={styles.headerSub}>
             {deals.length} deal{deals.length !== 1 ? "s" : ""} · {stages.length} stages
@@ -145,12 +160,12 @@ export default function DealsScreen() {
         </View>
 
         {/* Create form */}
-        {formOpen && !offline && (
+        {formOpen && (
           <View style={styles.form}>
             <Text style={styles.formTitle}>New deal</Text>
             <TextInput
               style={styles.input}
-              placeholder="Deal title *"
+              placeholder="Premium service deal title *"
               placeholderTextColor={colors.muted}
               value={title}
               onChangeText={setTitle}

@@ -11,6 +11,8 @@ import {
 } from "react-native";
 
 import { useAuth } from "@/lib/auth-context";
+import { PreviewUserChip } from "@/components/preview-user-chip";
+import { demoWorkspaceSnapshot } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
@@ -52,6 +54,7 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.pad}>
+      <PreviewUserChip />
       <View style={styles.hero}>
         <Text style={styles.h1}>Settings</Text>
         <Text style={styles.sub}>
@@ -64,25 +67,45 @@ export default function SettingsScreen() {
       {demoMode && (
         <View style={styles.banner}>
           <Text style={styles.bannerTxt}>
-            Demo mode (no Supabase keys). Data shown is sample only.
+            Premium workspace preview. Screens use curated data and simulated live interactions.
+          </Text>
+        </View>
+      )}
+
+      {demoMode && (
+        <View style={styles.workspaceCard}>
+          <Text style={styles.workspaceTitle}>{demoWorkspaceSnapshot.name}</Text>
+          <Text style={styles.workspaceMeta}>
+            Plan: {demoWorkspaceSnapshot.plan} • Members: {demoWorkspaceSnapshot.memberCount} • Role: {demoWorkspaceSnapshot.yourRole}
+          </Text>
+        </View>
+      )}
+
+      {session?.user && (
+        <View style={styles.workspaceCard}>
+          <Text style={styles.workspaceTitle}>
+            {(session.user.user_metadata?.full_name as string | undefined) || "Preview User"}
+          </Text>
+          <Text style={styles.workspaceMeta}>
+            {session.user.email || "preview@dealflow.app"} • Owner
           </Text>
         </View>
       )}
 
       {workspaceHint && <Text style={styles.ws}>{workspaceHint}</Text>}
 
-      {!demoMode && (
-        <View style={styles.actionsCard}>
+      <View style={styles.actionsCard}>
+        {!demoMode && (
           <Link href="/(auth)/onboarding" asChild>
             <Pressable style={styles.linkBtn}>
               <Text style={styles.linkBtnTxt}>Workspace onboarding</Text>
             </Pressable>
           </Link>
-          <Pressable style={styles.outline} onPress={() => void onSignOut()}>
-            <Text style={styles.outlineTxt}>Sign out</Text>
-          </Pressable>
-        </View>
-      )}
+        )}
+        <Pressable style={styles.outline} onPress={() => void onSignOut()}>
+          <Text style={styles.outlineTxt}>Sign out</Text>
+        </Pressable>
+      </View>
     </ScrollView>
   );
 }
@@ -102,6 +125,17 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   bannerTxt: { color: colors.ink, fontSize: 14 },
+  workspaceCard: {
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 10,
+    backgroundColor: colors.surface,
+    padding: 12,
+    gap: 4,
+  },
+  workspaceTitle: { color: colors.ink, fontSize: 16, fontWeight: "600" },
+  workspaceMeta: { color: colors.muted, fontSize: 13, lineHeight: 18 },
   ws: { marginTop: 12, color: colors.muted, fontSize: 14 },
   actionsCard: {
     marginTop: 20,

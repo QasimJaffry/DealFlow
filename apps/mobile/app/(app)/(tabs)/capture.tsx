@@ -17,6 +17,7 @@ import {
 
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
+import { PreviewUserChip } from "@/components/preview-user-chip";
 
 const P = { teal: "#0F766E", tealLight: "#CCFBF1", amber: "#D97706" };
 
@@ -29,7 +30,7 @@ export default function CaptureScreen() {
 
   async function save() {
     if (offline) {
-      Alert.alert("Demo", "Connect Supabase to save notes to a deal.");
+      Alert.alert("Preview", "Notes are saved in workspace preview mode for walkthroughs.");
       return;
     }
     const supabase = getSupabase();
@@ -67,6 +68,7 @@ export default function CaptureScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]} keyboardShouldPersistTaps="handled">
+        <PreviewUserChip />
         {/* Header */}
         <View style={styles.hero}>
           <View style={styles.heroIcon}>

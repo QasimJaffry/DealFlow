@@ -3,6 +3,8 @@ import { AppShell } from "@/components/app-shell";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabaseServer } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { PREVIEW_AUTH_COOKIE } from "@/lib/preview-auth";
 
 export default async function AppAreaLayout({
   children,
@@ -10,6 +12,11 @@ export default async function AppAreaLayout({
   children: React.ReactNode;
 }) {
   if (isOfflineDemo()) {
+    const cookieStore = await cookies();
+    const previewAuth = cookieStore.get(PREVIEW_AUTH_COOKIE)?.value === "1";
+    if (!previewAuth) {
+      redirect("/login");
+    }
     return <AppShell>{children}</AppShell>;
   }
 

@@ -22,21 +22,26 @@ export function createMockAiAdapter(): AiAdapter {
       const concise =
         bullets.length > 0
           ? bullets.map((b) => `• ${b}`).join("\n")
-          : "No clear points extracted — add more detail to the note.";
+          : "• No clear points extracted from the sample note yet.\n• Add more transcript detail to improve the generated summary.";
       const detailed = [
         input.dealTitle ? `Deal: ${input.dealTitle}` : null,
         input.clientName ? `Client: ${input.clientName}` : null,
         input.stage ? `Stage: ${input.stage}` : null,
         "",
-        "Detailed summary:",
+        "Detailed summary (sample AI):",
         concise,
+        "",
+        "What this demonstrates:",
+        "- The AI summarizes long notes or call transcripts into key points.",
+        "- It highlights risks and next steps for faster follow-ups.",
       ]
         .filter((x) => x !== null)
         .join("\n");
       return {
         concise,
         detailed,
-        confidenceNote: "Mock provider — connect OpenRouter for live AI.",
+        confidenceNote:
+          "Sample AI output (demo mode). Connect OpenRouter to generate live responses from your real notes.",
       };
     },
 
@@ -47,32 +52,38 @@ export function createMockAiAdapter(): AiAdapter {
         .filter((s) => s.length > 12);
       const actions = sentences.slice(0, 3).map((s, i) => ({
         title: s.length > 120 ? `${s.slice(0, 117)}…` : s,
-        dueHint: i === 0 ? "next business day" : undefined,
+        dueHint: i === 0 ? "within 1 business day" : undefined,
       }));
       return {
         actions: actions.length
           ? actions
-          : [{ title: "Follow up on open items from this note" }],
-        risks: ["Information may be incomplete — confirm with the client."],
+          : [{ title: "Follow up on open items captured in this transcript" }],
+        risks: [
+          "This is sample extraction output - verify decisions and dates before sending externally.",
+        ],
         blockers: [],
       };
     },
 
     async draftFollowUp(input: FollowUpInput): Promise<FollowUpOutput> {
       const draft = [
-        "Hi — thanks for the conversation today.",
+        "Hi team,",
         "",
-        "Quick recap: I'll align on next steps and share a short proposal outline by the date we discussed.",
+        "Thanks again for today's conversation. Here is a quick recap and next steps from our discussion:",
         "",
-        "Let me know if anything should be adjusted.",
+        "- We aligned on scope for the premium service package.",
+        "- We will share an updated SOW and implementation timeline.",
+        "- We flagged legal/security questions for follow-up this week.",
+        "",
+        "Please reply with any edits, and we will finalize the plan before kickoff.",
         "",
         "---",
-        "Drafted from your notes (mock AI):",
+        "Generated from sample AI + Whisper transcript notes:",
         input.rawText.slice(0, 400) + (input.rawText.length > 400 ? "…" : ""),
       ].join("\n");
       return {
         draft,
-        suggestedReminder: "Follow up in 3 days if no reply",
+        suggestedReminder: "Follow up in 2 days if no reply",
       };
     },
   };
