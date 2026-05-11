@@ -20,9 +20,9 @@ export default async function HomePage() {
     <div className="min-h-[100dvh] bg-background">
       <div className="mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-center gap-16 px-4 py-16 sm:px-6 sm:py-20 lg:flex-row lg:items-center lg:gap-20 lg:px-10 lg:py-28">
         <div className="flex-1 space-y-8">
-          <div className="flex items-center gap-2.5">
-            <BrandMark size={22} className="ring-1 ring-black/[0.06]" />
-            <p className="text-sm font-semibold tracking-wide text-accent">
+          <div className="flex items-center gap-3.5">
+            <BrandMark size={40} className="ring-1 ring-black/[0.06]" />
+            <p className="text-lg font-semibold tracking-wide text-accent sm:text-xl">
               Dealflow AI
             </p>
           </div>

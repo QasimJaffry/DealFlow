@@ -21,7 +21,6 @@ import { demoClientName, demoDeals } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
-import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type DealRow = {
   id: string;
@@ -124,7 +123,6 @@ export default function DealsScreen() {
   return (
     <ScrollView horizontal={false} style={styles.scroll}>
       <View style={[styles.pad, { paddingTop: 20 + insets.top }]}>
-        <PreviewUserChip />
         {/* Header — dark command bar with live stage counts */}
         <View style={styles.headerCard}>
           <View style={styles.headerTop}>

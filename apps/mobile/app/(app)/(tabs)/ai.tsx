@@ -10,7 +10,6 @@ import {
   demoClientsCount,
 } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
-import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -69,7 +68,6 @@ export default function AiScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
-      <PreviewUserChip />
       {/* Hero */}
       <View style={styles.hero}>
         <View style={styles.heroRow}>

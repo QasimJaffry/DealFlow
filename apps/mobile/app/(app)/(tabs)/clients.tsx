@@ -16,7 +16,6 @@ import { demoClients } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
-import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type ClientRow = {
   id: string;
@@ -109,7 +108,6 @@ export default function ClientsScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
-      <PreviewUserChip />
       {/* Header — avatar strip shows your network at a glance */}
       <View style={styles.headerCard}>
         <View style={styles.headerTop}>
