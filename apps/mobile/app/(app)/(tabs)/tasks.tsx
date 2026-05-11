@@ -18,7 +18,6 @@ import { demoDealTitle, demoTasks } from "@/lib/demo-fixtures";
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
-import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type TaskRow = {
   id: string;
@@ -146,7 +145,6 @@ export default function TasksScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
-      <PreviewUserChip />
       {/* Header — progress bar shows completion at a glance */}
       <View style={styles.headerCard}>
         <View style={styles.headerTop}>

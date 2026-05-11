@@ -8,7 +8,10 @@ export default function AuthLayout() {
         headerBackTitle: "Back",
       }}
     >
-      <Stack.Screen name="login" options={{ title: "Sign in" }} />
+      <Stack.Screen
+        name="login"
+        options={{ headerShown: false, title: "Sign in" }}
+      />
       <Stack.Screen name="onboarding" options={{ title: "Workspace" }} />
     </Stack>
   );

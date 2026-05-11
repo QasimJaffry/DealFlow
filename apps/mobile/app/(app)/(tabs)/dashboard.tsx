@@ -1,11 +1,9 @@
 import { colors } from "@dealflow/ui";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Link } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -22,7 +20,6 @@ import {
 import { isOfflineDemo } from "@/lib/offline-demo";
 import { getSupabase } from "@/lib/supabase";
 import { getWorkspaceId } from "@/lib/workspace";
-import { PreviewUserChip } from "@/components/preview-user-chip";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -158,7 +155,6 @@ export default function DashboardScreen() {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={[styles.pad, { paddingTop: 20 + insets.top }]}>
-      <PreviewUserChip />
       {/* Hero card */}
       <View style={styles.hero}>
         <View style={styles.heroMain}>
@@ -224,28 +220,6 @@ export default function DashboardScreen() {
           label="AI drafts"
           numColor={P.purple}
         />
-      </View>
-
-      {/* Quick nav */}
-      <Text style={styles.navLabel}>Quick nav</Text>
-      <View style={styles.navRow}>
-        {(
-          [
-            { href: "/(app)/(tabs)/deals", icon: "briefcase" as IoniconName, label: "Deals", color: P.teal },
-            { href: "/(app)/(tabs)/clients", icon: "people" as IoniconName, label: "Clients", color: P.blue },
-            { href: "/(app)/(tabs)/tasks", icon: "checkmark-circle" as IoniconName, label: "Tasks", color: P.amber },
-            { href: "/(app)/(tabs)/ai", icon: "sparkles" as IoniconName, label: "AI", color: P.purple },
-          ] as const
-        ).map(({ href, icon, label, color }) => (
-          <Link key={label} href={href} asChild>
-            <Pressable style={styles.navChip}>
-              <View style={[styles.navChipIcon, { backgroundColor: color + "1A" }]}>
-                <Ionicons name={icon} size={20} color={color} />
-              </View>
-              <Text style={[styles.navChipLabel, { color }]}>{label}</Text>
-            </Pressable>
-          </Link>
-        ))}
       </View>
 
       {/* Recent activity */}
@@ -394,37 +368,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: colors.muted,
   },
-
-  navLabel: {
-    fontSize: 11,
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: 0.9,
-    color: colors.muted,
-    marginBottom: 10,
-  },
-  navRow: { flexDirection: "row", gap: 10, marginBottom: 24 },
-  navChip: {
-    flex: 1,
-    alignItems: "center",
-    gap: 7,
-    backgroundColor: "#fff",
-    borderRadius: 16,
-    paddingVertical: 14,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  navChipIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  navChipLabel: { fontSize: 11, fontWeight: "700" },
 
   sectionRow: {
     flexDirection: "row",
