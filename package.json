@@ -12,6 +12,7 @@
     "dev:mobile": "npm run start -w mobile",
     "lint": "npm run lint -w web",
     "typecheck": "npm run typecheck -w @dealflow/shared && npm run typecheck -w web && npm run typecheck -w mobile",
+    "build:cover": "node scripts/build-cover.mjs",
     "postinstall": "patch-package"
   },
   "engines": {
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "expo-router": "55.0.12",
-    "patch-package": "^8.0.0"
+    "patch-package": "^8.0.0",
+    "sharp": "^0.34.5"
   }
 }
