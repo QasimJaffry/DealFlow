@@ -1,5 +1,7 @@
 # Dealflow AI
 
+![Dealflow AI — cross-platform AI CRM](docs/screenshots/cover.png)
+
 > AI‑native CRM for freelancers and small teams — web + mobile, Supabase backend, and built‑in deal/task automation.
 
 Dealflow AI is a full‑stack monorepo that helps freelancers and small businesses manage client pipelines end‑to‑end. It pairs a **Next.js web dashboard** with an **Expo mobile app**, a **Supabase** backend (auth/data/storage), and **AI workflows** for deal summaries, action extraction, follow‑up drafting, and audio transcription.
