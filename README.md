@@ -2,11 +2,13 @@
 
 ![Dealflow AI — cross-platform AI CRM](docs/screenshots/cover.png)
 
-> AI‑native CRM for freelancers and small teams — web + mobile, Supabase backend, and built‑in deal/task automation.
+> AI-native CRM for freelancers — **Next.js** web + **Expo** mobile, **Supabase** backend, and AI deal/task workflows.
 
-Dealflow AI is a full‑stack monorepo that helps freelancers and small businesses manage client pipelines end‑to‑end. It pairs a **Next.js web dashboard** with an **Expo mobile app**, a **Supabase** backend (auth/data/storage), and **AI workflows** for deal summaries, action extraction, follow‑up drafting, and audio transcription.
+Full-stack monorepo for client pipelines: deals, tasks, files, activity, and AI that summarizes deals, extracts next actions, drafts follow-ups, and transcribes audio (OpenRouter / OpenAI / Groq, with a **mock adapter** when keys are missing).
 
-It runs in **offline preview mode** out of the box (no `.env`, no Supabase), so anyone can `npm install` and see the full UI with realistic demo data.
+**Offline preview:** no `.env` required — `npm install` and explore the full UI with demo data.
+
+GitHub: [QasimJaffry/DealFlow](https://github.com/QasimJaffry/DealFlow) · Status: in development
 
 ---
 
