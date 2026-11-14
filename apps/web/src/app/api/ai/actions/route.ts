@@ -1,32 +1,13 @@
-import { NextResponse } from "next/server";
+import { actionsBody, createRateLimiter, envInt, LIMITS } from "@/lib/ai/guard";
 import { extractActionsAi } from "@/lib/ai/openrouter";
-import { getUserForApiRoute } from "@/lib/supabase/api-route-auth";
+import { aiRoute } from "@/lib/ai/route-handler";
 
-export async function POST(req: Request) {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
-    return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
-  }
-  const { user } = await getUserForApiRoute(req);
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+const limiter = createRateLimiter({ limit: envInt("AI_RATE_LIMIT_PER_MIN", 20), windowMs: 60_000 });
 
-  const body = (await req.json()) as {
-    rawText?: string;
-    context?: string;
-  };
-
-  if (!body.rawText?.trim()) {
-    return NextResponse.json({ error: "rawText required" }, { status: 400 });
-  }
-
-  const out = await extractActionsAi({
-    rawText: body.rawText,
-    context: body.context,
-  });
-
-  return NextResponse.json(out);
-}
+export const POST = aiRoute({
+  name: "actions",
+  schema: actionsBody,
+  maxBodyBytes: LIMITS.textBodyBytes,
+  limiter,
+  run: extractActionsAi,
+});
