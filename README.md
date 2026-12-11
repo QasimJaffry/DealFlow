@@ -1,170 +1,61 @@
-# Dealflow AI
+# DealFlow
 
-![Dealflow AI — cross-platform AI CRM](docs/screenshots/cover.png)
+A small CRM for freelancers, with a Next.js web app and an Expo mobile app on the same Supabase backend. You keep clients, deals and tasks in it, and the AI side does the boring bits: summarise a deal, pull out next actions, draft a follow-up, transcribe a voice note. Suggested actions only become tasks after you approve them.
 
-> AI-native CRM for freelancers — **Next.js** web + **Expo** mobile, **Supabase** backend, and AI deal/task workflows.
+Still in development and not used by anyone yet. You can try the whole UI without any keys (see below).
 
-Full-stack monorepo for client pipelines: deals, tasks, files, activity, and AI that summarizes deals, extracts next actions, drafts follow-ups, and transcribes audio (OpenRouter / OpenAI / Groq, with a **mock adapter** when keys are missing).
+![DealFlow on web and mobile](docs/screenshots/cover.png)
 
-**Offline preview:** no `.env` required — `npm install` and explore the full UI with demo data.
+## Screens
 
-GitHub: [QasimJaffry/DealFlow](https://github.com/QasimJaffry/DealFlow) · Status: in development
-
----
-
-## Preview
-
-### Web (Next.js)
-
-| Dashboard | Pipeline (kanban) | Tasks |
+| Web dashboard | Pipeline | Tasks |
 |---|---|---|
 | ![Web dashboard](docs/screenshots/web-dashboard.png) | ![Web deals](docs/screenshots/web-deals.png) | ![Web tasks](docs/screenshots/web-tasks.png) |
 
-### Mobile (Expo / React Native)
-
-| Home | Pipeline | AI workspace |
+| Mobile home | Mobile pipeline | AI on a deal |
 |---|---|---|
 | ![Mobile dashboard](docs/screenshots/mobile-dashboard.png) | ![Mobile deals](docs/screenshots/mobile-deals.png) | ![Mobile AI](docs/screenshots/mobile-ai.png) |
 
-| Tasks | Clients | Sign in |
-|---|---|---|
-| ![Mobile tasks](docs/screenshots/mobile-tasks.png) | ![Mobile clients](docs/screenshots/mobile-clients.png) | ![Mobile login](docs/screenshots/mobile-login.png) |
+## What's in it
 
----
+- Email sign-in and workspaces (Supabase auth, row-level security on every table)
+- Clients, deals and tasks, with a kanban pipeline, priorities and an activity timeline
+- A deal page with notes, reminders and file uploads to a private Supabase Storage bucket
+- AI on a deal: summary, next actions, follow-up draft and audio transcription. Every result is saved to `ai_generations` and shows up in the deal's activity
+- The mobile app has the same screens as the web app, plus a quick capture tab
 
-## Stack (May 2026)
+## How the AI calls work
 
-| Area | Version / choice |
-|------|------------------|
-| Web | Next.js **16.2.x**, React **19.2.x**, Tailwind **4**, App Router |
-| Mobile | Expo **SDK 55**, React Native **0.83.x**, Expo Router **55** |
-| API / DB | Supabase (**@supabase/supabase-js** 2.103.x, **@supabase/ssr**) |
-| Data & forms | TanStack Query 5, React Hook Form, **Zod** validation |
-| Shared | **`@dealflow/shared`** (enums, schemas, AI types) and **`@dealflow/ui`** (design tokens) |
-| AI | OpenRouter / OpenAI / Groq for generation + transcription; **mock adapter** when keys are unset |
-| Monorepo | npm **workspaces** (`apps/*`, `packages/*`) |
+All model calls go through Next.js routes under `/api/ai/*`, so no keys ever ship in the web or mobile app. The mobile app calls those same routes.
 
----
+Text generation goes through OpenRouter. For transcription, `TRANSCRIPTION_PROVIDER=auto` tries OpenRouter, OpenAI and Groq in turn, using whichever keys you've set.
 
-## Repository layout
+If there's no key, or a provider call fails, a mock adapter returns placeholder text so the screens still work. That's also what powers the no-keys demo.
 
-```text
-dealflow-ai/
-  apps/web/                # Next.js dashboard (App Router)
-  apps/mobile/             # Expo app (tabs: Home, Clients, Deals, Capture, Tasks, AI, Settings)
-  packages/shared/         # Enums, Zod schemas, AI types, mock adapter
-  packages/ui/             # Design tokens (colors)
-  supabase/migrations/     # Schema + storage policies
-  docs/                    # Architecture, design system, screenshots
-```
+## Stack
 
----
+Next.js 16 with React 19 and Tailwind 4 for web. Expo SDK 55 (React Native 0.83) with Expo Router for mobile. Supabase for Postgres, auth and storage. TanStack Query, React Hook Form and Zod. It's an npm workspaces monorepo: `apps/web`, `apps/mobile`, and shared types and schemas in `packages/shared`.
 
-## Features
+## Run it
 
-- **Auth + workspaces** — Email/password (Supabase), required workspace onboarding, guarded app shells on web and mobile.
-- **Clients, deals, tasks** — Kanban + list views, stage and priority controls, activity timeline, dashboard KPIs.
-- **Deal workspace** — Notes, reminders, **file uploads** (Supabase Storage), AI summary / action extraction / follow‑up draft, audio transcription, and **one‑click "approve actions → tasks"**.
-- **AI hub** — Server-side AI routes under `/api/ai/*` keep keys off the client. Mock adapter ensures flows never hard-fail when keys are missing.
-- **Mobile parity** — The Expo app ships the same surfaces as web: dashboard, clients, deals (kanban) + deal detail, quick capture, tasks, AI hub, settings.
-- **Offline preview mode** — No `.env`? The app boots into a fully populated demo state so reviewers can explore every screen instantly.
-
-See `docs/architecture.md` for a concise system overview and `docs/design-system.md` for tokens and patterns.
-
----
-
-## Quick start
-
-**Requirements:** Node **22+**, npm. Optional: Expo Go / iOS / Android simulators for mobile.
-
-**Zero‑config preview:** run `npm install` then `npm run dev:web` with **no** `.env` file. The app runs in **offline demo mode** (sample data, no auth). Add keys when you want real Supabase + AI.
-
-### 1. Install
+Needs Node 22+.
 
 ```bash
-git clone https://github.com/QasimJaffry/DealFlow.git dealflow-ai
-cd dealflow-ai
+git clone https://github.com/QasimJaffry/DealFlow.git
+cd DealFlow
 npm install
-```
-
-### 2. Run the web app
-
-```bash
 npm run dev:web
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+With no `.env` file, the web app starts in demo mode with sample data and no sign-in.
 
-### 3. Run the mobile app
+For the mobile app, copy `apps/mobile/.env.example` to `apps/mobile/.env` and run `npm run dev:mobile`. Set `EXPO_PUBLIC_WEB_API_URL` to your web app's URL so the AI routes are reachable from the phone.
 
-Copy `apps/mobile/.env.example` to `apps/mobile/.env` (Expo reads `EXPO_PUBLIC_*`). Then from the repo root:
+To use a real backend, put your Supabase URL and anon key in `apps/web/.env.local`, then run the two files in `supabase/migrations` in order. The second one creates the storage bucket that file uploads need. For AI, set `OPENROUTER_API_KEY`, and optionally `OPENAI_API_KEY` or `GROQ_API_KEY` for transcription.
 
-```bash
-npm run dev:mobile
-```
+`docs/architecture.md` has a short overview of how it fits together.
 
-For monorepo resolution, `apps/mobile/metro.config.js` watches the repo root.
+## Not done yet
 
-### 4. (Optional) Connect Supabase
-
-Copy `apps/web/.env.example` to `apps/web/.env.local` and fill in Supabase URL + anon key. Then, in the Supabase SQL editor, run migrations **in order**:
-
-1. `supabase/migrations/20260412120000_init.sql` — tables, RLS, `on_auth_user_created` → `public.profiles`.
-2. `supabase/migrations/20260412120001_storage.sql` — private bucket `dealflow-files` and storage policies (required for deal file uploads).
-
-Optional demo data: edit and run `supabase/seed/demo_seed.sql` after you have a real `auth.users` id.
-
-### 5. (Optional) Connect AI providers
-
-- Summary / actions / follow‑up: set `OPENROUTER_API_KEY`.
-- Transcription (`/api/ai/transcribe`): set `TRANSCRIPTION_PROVIDER` (`auto` by default) plus at least one STT key (`OPENROUTER_API_KEY`, `OPENAI_API_KEY`, or `GROQ_API_KEY`).
-- Mobile: point `EXPO_PUBLIC_WEB_API_URL` at your Next.js URL so AI routes are reachable from the device.
-
-### npm cache permissions (macOS)
-
-If `npm` fails with `EPERM` on `~/.npm`, fix ownership once:
-
-```bash
-sudo chown -R $(whoami) ~/.npm
-```
-
-Or set `npm_config_cache` to a folder inside the project (e.g. `dealflow-ai/.npm-cache`).
-
----
-
-## AI design
-
-- Server‑side calls only on the web app; keys stay off the client.
-- If OpenRouter fails or is unconfigured, **`createMockAiAdapter`** returns safe placeholder content so flows never hard‑fail.
-- Transcription supports provider fallback: `TRANSCRIPTION_PROVIDER=auto` tries OpenRouter, then OpenAI, then Groq (for configured keys).
-- AI outputs are stored in `ai_generations` and mirrored as `activities` where applicable.
-
----
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev:web` | Next.js dev server |
-| `npm run build:web` | Production build |
-| `npm run dev:mobile` | Expo dev server |
-| `npm run lint` | Lint the web app |
-| `npm run typecheck` | Typecheck shared, web, and mobile workspaces |
-
----
-
-## Roadmap
-
-Email/calendar sync, push notifications, richer mobile auth UX, offline write queue, team permissions, and proposal/invoice modules.
-
----
-
-## Suggested GitHub topics
-
-`nextjs`, `expo`, `react-native`, `supabase`, `ai`, `typescript`, `monorepo`, `crm`, `tailwindcss`, `openrouter`
-
----
-
-## License
-
-Private / portfolio use — adjust as needed.
+- Almost no tests (one small file) and no CI
+- Email and calendar sync, push notifications, an offline write queue, and team permissions
