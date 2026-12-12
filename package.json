@@ -14,7 +14,7 @@
     "typecheck": "npm run typecheck -w @dealflow/shared && npm run typecheck -w web && npm run typecheck -w mobile",
     "build:cover": "node scripts/build-cover.mjs",
     "postinstall": "patch-package",
-    "test": "npm run test -w @dealflow/shared"
+    "test": "npm run test -w @dealflow/shared && npm run test -w web"
   },
   "engines": {
     "node": ">=22"

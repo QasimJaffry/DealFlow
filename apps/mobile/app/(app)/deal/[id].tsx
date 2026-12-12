@@ -308,7 +308,7 @@ export default function DealDetailScreen() {
       const kindKey = kind === "follow-up" ? "follow_up" : kind === "actions" ? "actions" : "summary";
       await supabase.from("ai_generations").insert({
         workspace_id: deal.workspace_id, deal_id: deal.id, kind: kindKey,
-        provider: typeof json.provider === "string" ? json.provider : "openrouter", model: typeof json.model === "string" ? json.model : null, input_snapshot: payload as Record<string, unknown>,
+        provider: res.headers.get("X-AI-Source") ?? "openrouter", model: null, input_snapshot: payload as Record<string, unknown>,
         output_text: textOut, output_json: kind === "actions" ? json : null, status: "completed",
       });
       await supabase.from("activities").insert({

@@ -1,43 +1,13 @@
-import { NextResponse } from "next/server";
+import { createRateLimiter, envInt, followUpBody, LIMITS } from "@/lib/ai/guard";
 import { draftFollowUpAi } from "@/lib/ai/openrouter";
-import { getUserForApiRoute } from "@/lib/supabase/api-route-auth";
+import { aiRoute } from "@/lib/ai/route-handler";
 
-export async function POST(req: Request) {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
-    return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
-  }
-  const { user } = await getUserForApiRoute(req);
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+const limiter = createRateLimiter({ limit: envInt("AI_RATE_LIMIT_PER_MIN", 20), windowMs: 60_000 });
 
-  const body = (await req.json()) as {
-    rawText?: string;
-    tone?: "professional" | "warm" | "direct";
-    lastSummary?: string;
-  };
-
-  if (!body.rawText?.trim()) {
-    return NextResponse.json({ error: "rawText required" }, { status: 400 });
-  }
-
-  let out;
-  try {
-    out = await draftFollowUpAi({
-      rawText: body.rawText,
-      tone: body.tone,
-      lastSummary: body.lastSummary,
-    });
-  } catch (e) {
-    // Report the failure. Sample text here would be saved as if a model wrote it.
-    return NextResponse.json(
-      { error: e instanceof Error ? e.message : "AI request failed" },
-      { status: 502 },
-    );
-  }
-
-  return NextResponse.json(out);
-}
+export const POST = aiRoute({
+  name: "follow-up",
+  schema: followUpBody,
+  maxBodyBytes: LIMITS.textBodyBytes,
+  limiter,
+  run: draftFollowUpAi,
+});

@@ -358,8 +358,9 @@ function DealDetailSupabase({ id }: { id: string }) {
         workspace_id: deal.workspace_id,
         deal_id: deal.id,
         kind: kindKey,
-        provider: typeof json.provider === "string" ? json.provider : "openrouter",
-        model: typeof json.model === "string" ? json.model : null,
+        // The route says which engine wrote this, so sample output is saved as "mock".
+        provider: res.headers.get("X-AI-Source") ?? "openrouter",
+        model: null,
         input_snapshot: payload as Record<string, unknown>,
         output_text: textOut,
         output_json: kind === "actions" ? json : null,
