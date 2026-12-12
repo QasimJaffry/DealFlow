@@ -66,25 +66,21 @@ export function createMockAiAdapter(): AiAdapter {
     },
 
     async draftFollowUp(input: FollowUpInput): Promise<FollowUpOutput> {
+      // Sample mode only restates the notes. It doesn't add scope, documents or dates
+      // that nobody said, so the draft is safe to edit and send.
+      const points = lines(input.rawText).slice(0, 5);
       const draft = [
-        "Hi team,",
+        "[Sample draft: no AI model is connected. Edit before sending.]",
         "",
-        "Thanks again for today's conversation. Here is a quick recap and next steps from our discussion:",
+        "Hi,",
         "",
-        "- We aligned on scope for the premium service package.",
-        "- We will share an updated SOW and implementation timeline.",
-        "- We flagged legal/security questions for follow-up this week.",
+        "Thanks for the conversation. Here's what I noted:",
         "",
-        "Please reply with any edits, and we will finalize the plan before kickoff.",
+        ...(points.length ? points.map((p) => `- ${p}`) : ["- [add the points you agreed]"]),
         "",
-        "---",
-        "Generated from sample AI + Whisper transcript notes:",
-        input.rawText.slice(0, 400) + (input.rawText.length > 400 ? "…" : ""),
+        "Let me know if I missed anything.",
       ].join("\n");
-      return {
-        draft,
-        suggestedReminder: "Follow up in 2 days if no reply",
-      };
+      return { draft };
     },
   };
 }

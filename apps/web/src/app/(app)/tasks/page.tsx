@@ -58,17 +58,6 @@ async function createTask(formData: FormData) {
     .maybeSingle();
   const ws = profile?.workspace_id as string | undefined;
 
-  if (!ws) {
-    return (
-      <div className="page-stack">
-        <PageHeader
-          title="Tasks"
-          description="Work items across deals — due dates and status at a glance."
-        />
-        <OfflineTasksManager />
-      </div>
-    );
-  }
   if (!ws) return;
   const due = String(formData.get("due_at") ?? "");
   await supabase.from("tasks").insert({

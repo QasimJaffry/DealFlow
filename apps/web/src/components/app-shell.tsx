@@ -133,7 +133,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     fullName: string | null;
   }>({ email: null, fullName: null });
 
+  // Read after mount on purpose: the identity lives in localStorage, and reading it during
+  // render would make the server and client HTML differ.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPreviewIdentity(readPreviewIdentity());
   }, []);
 

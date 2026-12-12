@@ -36,17 +36,6 @@ async function createClient(formData: FormData) {
     .maybeSingle();
   const ws = profile?.workspace_id as string | undefined;
 
-  if (!ws) {
-    return (
-      <div className="page-stack">
-        <PageHeader
-          title="Clients"
-          description="Contact context next to every deal."
-        />
-        <OfflineClientsManager />
-      </div>
-    );
-  }
   if (!ws) return;
 
   await supabase.from("clients").insert({

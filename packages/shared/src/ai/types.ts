@@ -67,3 +67,9 @@ export interface AiAdapter {
   draftFollowUp(input: FollowUpInput): Promise<FollowUpOutput>;
   transcribeAudio?(input: TranscribeInput): Promise<TranscribeOutput>;
 }
+
+/** Which engine produced a result, so sample output is never saved or shown as a model's. */
+export interface AiSource {
+  provider: AiProviderName;
+  model?: string;
+}

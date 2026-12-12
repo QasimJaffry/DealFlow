@@ -43,17 +43,6 @@ async function createDeal(formData: FormData) {
     .maybeSingle();
   const ws = profile?.workspace_id as string | undefined;
 
-  if (!ws) {
-    return (
-      <div className="page-stack">
-        <PageHeader
-          title="Deals"
-          description="Kanban by stage — open a card for detail, notes, and AI tools."
-        />
-        <OfflineDealsManager />
-      </div>
-    );
-  }
   if (!ws) return;
   const clientId = String(formData.get("client_id") ?? "");
   await supabase.from("deals").insert({

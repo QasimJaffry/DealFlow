@@ -23,10 +23,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "rawText required" }, { status: 400 });
   }
 
-  const out = await extractActionsAi({
-    rawText: body.rawText,
-    context: body.context,
-  });
+  let out;
+  try {
+    out = await extractActionsAi({
+      rawText: body.rawText,
+      context: body.context,
+    });
+  } catch (e) {
+    // Report the failure. Sample text here would be saved as if a model wrote it.
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : "AI request failed" },
+      { status: 502 },
+    );
+  }
 
   return NextResponse.json(out);
 }

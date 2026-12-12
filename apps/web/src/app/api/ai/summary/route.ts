@@ -25,12 +25,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "rawText required" }, { status: 400 });
   }
 
-  const out = await generateSummaryAi({
-    rawText: body.rawText,
-    dealTitle: body.dealTitle,
-    clientName: body.clientName,
-    stage: body.stage,
-  });
+  let out;
+  try {
+    out = await generateSummaryAi({
+      rawText: body.rawText,
+      dealTitle: body.dealTitle,
+      clientName: body.clientName,
+      stage: body.stage,
+    });
+  } catch (e) {
+    // Report the failure. Sample text here would be saved as if a model wrote it.
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : "AI request failed" },
+      { status: 502 },
+    );
+  }
 
   return NextResponse.json(out);
 }

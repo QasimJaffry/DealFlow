@@ -1,5 +1,12 @@
-import { createMockAiAdapter } from "@dealflow/shared";
+import {
+  actionsReply,
+  createMockAiAdapter,
+  followUpReply,
+  readModelReply,
+  summaryReply,
+} from "@dealflow/shared";
 import type {
+  AiSource,
   ExtractActionsInput,
   ExtractActionsOutput,
   FollowUpInput,
@@ -20,17 +27,17 @@ const DEFAULT_OPENAI_TRANSCRIBE_MODEL =
 const DEFAULT_GROQ_TRANSCRIBE_MODEL =
   process.env.GROQ_TRANSCRIBE_MODEL ?? "whisper-large-v3-turbo";
 
-async function chatJson<T>(
-  system: string,
-  user: string,
-): Promise<T | null> {
-  const key = process.env.OPENROUTER_API_KEY;
-  if (!key) return null;
+/** True when a model is configured. Without one the app runs on clearly labelled sample output. */
+function hasModel(): boolean {
+  return Boolean(process.env.OPENROUTER_API_KEY);
+}
 
+/** One chat call in JSON mode. Throws on any failure: callers report it instead of faking a result. */
+async function chatText(system: string, user: string): Promise<string> {
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${key}`,
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
       "Content-Type": "application/json",
       "HTTP-Referer": process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
       "X-Title": "Dealflow AI",
@@ -38,28 +45,24 @@ async function chatJson<T>(
     body: JSON.stringify({
       model: DEFAULT_MODEL,
       temperature: 0.2,
+      response_format: { type: "json_object" },
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
       ],
     }),
   });
-
-  if (!res.ok) {
-    return null;
-  }
-
+  if (!res.ok) throw new Error(`The AI provider returned ${res.status}`);
   const data = (await res.json()) as {
     choices?: Array<{ message?: { content?: string } }>;
   };
   const text = data.choices?.[0]?.message?.content;
-  if (!text) return null;
-  try {
-    return JSON.parse(text) as T;
-  } catch {
-    return null;
-  }
+  if (!text) throw new Error("The AI provider returned an empty reply");
+  return text;
 }
+
+const fromModel: AiSource = { provider: "openrouter", model: DEFAULT_MODEL };
+const fromSample: AiSource = { provider: "mock" };
 
 function decodeBase64Audio(base64: string): Uint8Array | null {
   try {
@@ -166,39 +169,37 @@ async function transcribeWithProvider(
 
 export async function generateSummaryAi(
   input: SummaryInput,
-): Promise<SummaryOutput> {
-  const mock = createMockAiAdapter();
+): Promise<SummaryOutput & AiSource> {
+  if (!hasModel()) return { ...(await createMockAiAdapter().generateSummary(input)), ...fromSample };
   const system = `You are a business assistant. Respond with JSON only:
 {"concise":"string bullet summary","detailed":"string","confidenceNote":"optional string"}
 Rules: Do not invent facts. If unclear, say so in confidenceNote.`;
-  const user = JSON.stringify(input);
-  const parsed = await chatJson<SummaryOutput>(system, user);
-  if (parsed?.concise && parsed?.detailed) return parsed;
-  return mock.generateSummary(input);
+  const raw = await chatText(system, JSON.stringify(input));
+  return { ...readModelReply(summaryReply, raw), ...fromModel };
 }
 
 export async function extractActionsAi(
   input: ExtractActionsInput,
-): Promise<ExtractActionsOutput> {
-  const mock = createMockAiAdapter();
+): Promise<ExtractActionsOutput & AiSource> {
+  if (!hasModel()) return { ...(await createMockAiAdapter().extractActions(input)), ...fromSample };
   const system = `You are a business assistant. JSON only:
 {"actions":[{"title":"string","dueHint":"optional"}],"risks":["string"],"blockers":["string"]}
-Do not invent commitments.`;
-  const parsed = await chatJson<ExtractActionsOutput>(system, JSON.stringify(input));
-  if (parsed?.actions?.length) return parsed;
-  return mock.extractActions(input);
+Do not invent commitments. If the notes contain none, return an empty actions list.`;
+  const raw = await chatText(system, JSON.stringify(input));
+  // An empty list is kept as is. It used to fall back to sample actions,
+  // which invented commitments the call never had.
+  return { ...readModelReply(actionsReply, raw), ...fromModel };
 }
 
 export async function draftFollowUpAi(
   input: FollowUpInput,
-): Promise<FollowUpOutput> {
-  const mock = createMockAiAdapter();
+): Promise<FollowUpOutput & AiSource> {
+  if (!hasModel()) return { ...(await createMockAiAdapter().draftFollowUp(input)), ...fromSample };
   const system = `You are a business assistant. JSON only:
 {"draft":"string email or message","suggestedReminder":"optional string"}
 Tone: ${input.tone ?? "professional"}. Do not invent facts.`;
-  const parsed = await chatJson<FollowUpOutput>(system, JSON.stringify(input));
-  if (parsed?.draft) return parsed;
-  return mock.draftFollowUp(input);
+  const raw = await chatText(system, JSON.stringify(input));
+  return { ...readModelReply(followUpReply, raw), ...fromModel };
 }
 
 export async function transcribeAudioAi(
